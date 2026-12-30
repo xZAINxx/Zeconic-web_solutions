@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -49,7 +50,7 @@ export function Navbar() {
 
   return (
     <header ref={header} className="site-header">
-      <div className="glass nav-bar">
+      <div className="nav-bar">
         <Link
           href="/"
           onClick={() => setOpen(false)}
@@ -77,7 +78,7 @@ export function Navbar() {
                 <motion.span
                   aria-hidden
                   layoutId={reduce ? undefined : "nav-selection"}
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  transition={{ duration: 0.2, ease: [0.2, 0.75, 0.25, 1] }}
                   className="nav-selection"
                 />
               )}
@@ -92,19 +93,7 @@ export function Navbar() {
           onClick={() => setOpen(false)}
         >
           Get in touch
-          <svg
-            aria-hidden
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M5 19 19 5M6 5h13v13" />
-          </svg>
+          <ArrowUpRight size={18} aria-hidden />
         </Link>
         <button
           ref={toggle}
@@ -115,25 +104,14 @@ export function Navbar() {
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            aria-hidden
-          >
-            <path d={open ? "M18 6L6 18M6 6l12 12" : "M3 7.5h18M3 16.5h18"} />
-          </svg>
+          {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
         </button>
       </div>
       <nav
         id="mobile-nav"
         aria-label="Mobile"
         hidden={!open}
-        className="glass mobile-menu lg:hidden"
+        className="surface mobile-menu lg:hidden"
       >
         {[...links, { href: "/contact", label: "Contact" }].map(
           ({ href, label }) => (

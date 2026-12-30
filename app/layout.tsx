@@ -3,7 +3,7 @@ import { Chatbase } from "@/components/chat/Chatbase";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import PageTransition from "@/components/ui/PageTransition";
-import { geist, geistMono } from "@/lib/fonts";
+import { display, geist } from "@/lib/fonts";
 import "./globals.css";
 import "./home-motion.css";
 
@@ -44,7 +44,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geist.variable} ${geistMono.variable} min-h-screen bg-background font-body text-textPrimary antialiased`}
+        className={`${display.variable} ${geist.variable} min-h-screen bg-background font-body text-textPrimary antialiased`}
       >
         <a href="#main" className="skip-link">
           Skip to content

@@ -1,15 +1,15 @@
 "use client";
 
+import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import { ProjectPreview } from "@/components/portfolio/ProjectPreview";
 import { motion, useMotionValue, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "@/lib/projects";
 import { useScrollToPosition } from "./HomeScroll";
 
-const featured = projects.filter((p) => p.screenshotPath && !p.isPlaceholder);
 const visibleCards = 2;
-const intervals = featured.length - visibleCards;
+const intervals = projects.length - visibleCards;
 
 export function PortfolioTeaser() {
   const section = useRef<HTMLElement>(null);
@@ -64,35 +64,42 @@ export function PortfolioTeaser() {
       <div className="work-stage">
         <div className="work-content">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <span className="eyebrow text-textTertiary">
-                <span className="text-magenta">●</span>&nbsp; Recent work
-              </span>
-              <h2
-                id="work-heading"
-                className="mt-3 text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.05] tracking-tight"
-              >
-                Real sites for{" "}
-                <span className="aurora-text">real businesses.</span>
-              </h2>
-            </div>
+            <h2 id="work-heading" className="section-title">
+              Selected work
+            </h2>
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-2 py-2 text-sm text-textSecondary transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center gap-2 py-2 text-base font-medium text-primary hover:underline"
             >
-              View portfolio <span aria-hidden>→</span>
+              View portfolio{" "}
+              <span aria-hidden>
+                <ArrowRight aria-hidden size={18} />
+              </span>
             </Link>
           </div>
-          <div className="work-window">
+          <motion.div
+            className="work-window"
+            viewport={{ once: true, amount: "some" }}
+            onViewportEnter={(entry) => {
+              if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+                return;
+              entry?.target.animate(
+                [
+                  { opacity: 0.4, transform: "translateX(22px)" },
+                  { opacity: 1, transform: "none" },
+                ],
+                { duration: 240, easing: "cubic-bezier(.2,.75,.25,1)" },
+              );
+            }}
+          >
             <motion.div className="work-track" ref={track} style={{ x }}>
-              {featured.map((project, i) => (
+              {projects.map((project, i) => (
                 <a
                   key={project.id}
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block min-w-0 rounded-2xl"
-                  aria-label={`Visit ${project.name} (opens in a new tab)`}
+                  className="group block min-w-0"
                   onFocus={(event) => {
                     if (!event.currentTarget.matches(":focus-visible")) return;
                     // A translated card can receive Tab focus while clipped.
@@ -106,45 +113,38 @@ export function PortfolioTeaser() {
                       moveTo(Math.min(i, intervals), true);
                   }}
                 >
-                  <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-surface">
-                    <Image
-                      src={project.screenshotPath!}
-                      alt=""
-                      fill
-                      sizes="(min-width: 768px) 46vw, 100vw"
-                      className="object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
-                    />
-                  </div>
+                  <ProjectPreview src={project.screenshotPath} />
+                  <span className="sr-only">Opens in a new tab. </span>
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-widest text-textTertiary">
+                      <p className="text-sm text-textTertiary">
                         {project.displayUrl}
                       </p>
-                      <h3 className="mt-1 text-xl font-semibold">
+                      <h3 className="mt-1 text-2xl font-semibold tracking-tight">
                         {project.name}
                       </h3>
                     </div>
                     <span
                       aria-hidden
-                      className="text-xl text-textSecondary transition-colors group-hover:text-primary"
+                      className="text-xl text-textSecondary group-hover:text-primary"
                     >
-                      ↗
+                      <ArrowUpRight aria-hidden className="inline" size={21} />
                     </span>
                   </div>
                 </a>
               ))}
             </motion.div>
-          </div>
+          </motion.div>
           <div className="work-controls">
-            <span className="font-mono text-xs text-textSecondary">
-              0{position + 1} – 0{position + visibleCards} / 0{featured.length}
+            <span className="text-sm text-textSecondary">
+              {position + 1}–{position + visibleCards} of {projects.length}
             </span>
             <div
               className="h-0.5 flex-1 overflow-hidden rounded-full bg-white/15"
               aria-hidden
             >
               <motion.div
-                className="h-full origin-left bg-gradient-to-r from-primary to-accent"
+                className="h-full origin-left bg-primary"
                 style={{ scaleX: scrollYProgress }}
               />
             </div>
@@ -155,7 +155,7 @@ export function PortfolioTeaser() {
               aria-disabled={atStart}
               onClick={() => !atStart && moveTo(Math.max(0, position - 1))}
             >
-              ←
+              <ArrowLeft aria-hidden size={18} />
             </button>
             <button
               type="button"
@@ -166,7 +166,7 @@ export function PortfolioTeaser() {
                 !atEnd && moveTo(Math.min(intervals, position + 1))
               }
             >
-              →
+              <ArrowRight aria-hidden size={18} />
             </button>
           </div>
         </div>

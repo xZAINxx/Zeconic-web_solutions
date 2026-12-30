@@ -1,14 +1,13 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ComponentProps } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "aurora";
+type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary: "button-primary",
   secondary: "button-secondary",
   ghost: "button-ghost",
-  aurora: "button-aurora",
 };
 
 const sizes: Record<Size, string> = {

@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { MotionValue } from "framer-motion";
 
 export function ProcessScene({ progress }: { progress: MotionValue<number> }) {
+  const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLCanvasElement>(null);
   const preview = useRef<HTMLImageElement>(null);
 
@@ -85,13 +86,17 @@ export function ProcessScene({ progress }: { progress: MotionValue<number> }) {
     <div aria-hidden className="process-scene">
       <Image
         ref={preview}
+        onError={() => setFailed(true)}
         width={1120}
         height={621}
         sizes="(max-width: 899px) 90vw, 550px"
         src="/screenshots/atifsolutions.png"
         alt=""
-        className="rounded-xl"
+        className={failed ? "hidden" : ""}
       />
+      {failed && (
+        <p className="text-textSecondary">Project preview unavailable</p>
+      )}
       <canvas ref={ref} />
     </div>
   );

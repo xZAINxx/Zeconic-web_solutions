@@ -1,16 +1,18 @@
 "use client";
 
+import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
+import { options, getScope } from "@/lib/scope";
+import * as Tabs from "@radix-ui/react-tabs";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
 const tiers = [
   {
     name: "Starter",
-    tagline: "Get online fast",
     description:
-      "Clean, professional web presence without the complexity. Built fast, ships in days.",
+      "Introduce one service or campaign and collect inquiries on a single page.",
     includes: [
       "Single-page or landing page",
       "Mobile-first responsive design",
@@ -19,43 +21,35 @@ const tiers = [
       "Vercel deployment",
       "2 revision rounds",
     ],
-    featured: false,
-    accentColor: "#76D3FF",
   },
   {
     name: "Growth",
-    tagline: "Most popular",
     description:
-      "A full multi-page website built to convert visitors into customers. Everything you need to compete online.",
+      "Give each service its own page and see how visitors find your business.",
     includes: [
       "Multi-page site (up to 6 pages)",
       "Custom design system",
       "SEO optimization",
       "Performance tuning",
       "Analytics integration",
-      "CMS integration (optional)",
+      "Content editor (optional)",
       "3 revision rounds",
       "30 days post-launch support",
     ],
-    featured: true,
-    accentColor: "#B09DFF",
   },
   {
     name: "Pro",
-    tagline: "Full-stack & AI",
     description:
-      "The full package — custom site or app plus a custom-trained AI chatbot to automate customer interactions.",
+      "Add a chatbot, appointment booking or account access to a custom site or application.",
     includes: [
       "Everything in Growth",
       "AI chatbot integration",
-      "Custom-trained on your business",
+      "Answers based on your business information",
       "Lead capture & booking flows",
-      "Full-stack features (auth, DB)",
+      "Customer sign-in and database",
       "Monthly retainer available",
       "Priority support",
     ],
-    featured: false,
-    accentColor: "#E89DFF",
   },
 ] as const;
 
@@ -66,7 +60,7 @@ const comparison = [
   ["Revisions", "2 rounds", "3 rounds", "3 rounds"],
   ["SEO", "Basic setup", "Optimized", "Optimized"],
   ["Analytics", "—", "Included", "Included"],
-  ["CMS", "—", "Optional", "Optional"],
+  ["Editor", "—", "Optional", "Optional"],
   ["AI chatbot", "—", "—", "Custom trained"],
   ["Support", "—", "30 days", "Priority"],
 ];
@@ -74,12 +68,12 @@ const comparison = [
 function QuoteLink({ tier }: { tier: Tier }) {
   return (
     <Button
-      variant={tier.featured ? "aurora" : "secondary"}
+      variant="secondary"
       href={`/contact?plan=${tier.name}`}
       aria-label={`Request a quote for ${tier.name}`}
-      className="w-full"
+      className="justify-self-start"
     >
-      Request a quote →
+      Request a quote <ArrowRight size={17} aria-hidden />
     </Button>
   );
 }
@@ -128,10 +122,10 @@ function Comparison() {
         {tiers.map((tier) => (
           <Button
             key={tier.name}
-            variant={tier.featured ? "aurora" : "secondary"}
+            variant="secondary"
             href={`/contact?plan=${tier.name}`}
           >
-            Get {tier.name} quote →
+            Get {tier.name} quote <ArrowRight size={17} aria-hidden />
           </Button>
         ))}
       </div>
@@ -139,42 +133,21 @@ function Comparison() {
   );
 }
 
-function TierCard({ tier }: { tier: Tier }) {
+function PackageRow({ tier }: { tier: Tier }) {
   return (
-    <article
-      className={`flex flex-col gap-6 rounded-2xl border p-6 xl:p-8 ${
-        tier.featured
-          ? "border-accent/50 bg-accent/[0.08]"
-          : "border-white/10 bg-surface/60"
-      }`}
-    >
+    <article className="grid items-start gap-7 border-t border-border py-9 md:grid-cols-[2fr_3fr] lg:grid-cols-[2fr_3fr_auto] lg:gap-12">
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-2xl font-semibold tracking-tight">{tier.name}</h3>
-          <span
-            className="rounded-full border px-2.5 py-1 text-xs font-medium"
-            style={{
-              color: tier.accentColor,
-              background: tier.accentColor + "12",
-              borderColor: tier.accentColor + "40",
-            }}
-          >
-            {tier.tagline}
-          </span>
-        </div>
-        <p className="mt-4 text-sm leading-relaxed text-textSecondary lg:min-h-24">
+        <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">
+          {tier.name}
+        </h3>
+        <p className="mt-3 max-w-sm leading-relaxed text-textSecondary">
           {tier.description}
         </p>
       </div>
-      <ul className="flex flex-1 flex-col gap-3 border-t border-white/10 pt-6">
+      <ul className="grid gap-x-6 gap-y-3 text-sm leading-relaxed text-textSecondary sm:grid-cols-2">
         {tier.includes.map((item) => (
-          <li
-            key={item}
-            className="flex items-start gap-3 text-sm text-textSecondary"
-          >
-            <span aria-hidden style={{ color: tier.accentColor }}>
-              ✓
-            </span>
+          <li key={item} className="flex gap-2">
+            <Check aria-hidden size={16} className="mt-1" />
             {item}
           </li>
         ))}
@@ -184,49 +157,119 @@ function TierCard({ tier }: { tier: Tier }) {
   );
 }
 
+function Finder({
+  needs,
+  onChange,
+}: {
+  needs: string[];
+  onChange: (ids: string[]) => void;
+}) {
+  const { tier, selected } = getScope(needs);
+  const plan = tiers[tier];
+  const query = new URLSearchParams({ plan: plan.name });
+  if (selected.length)
+    query.set("needs", selected.map((option) => option.id).join(","));
+  return (
+    <div className="grid gap-9 border-y border-border py-9 md:grid-cols-[3fr_2fr]">
+      <fieldset>
+        <legend className="mb-4 text-xl font-semibold">
+          What does your website need?
+        </legend>
+        <p className="mb-3 max-w-md text-textSecondary">
+          Start with one page and a contact form. Select any extras you need.
+        </p>
+        {options.map((option) => (
+          <label
+            key={option.id}
+            className="flex min-h-12 cursor-pointer items-center gap-3 py-2"
+          >
+            <input
+              type="checkbox"
+              className="h-5 w-5 shrink-0 accent-primary"
+              checked={needs.includes(option.id)}
+              onChange={(e) =>
+                onChange(
+                  e.target.checked
+                    ? [...needs, option.id]
+                    : needs.filter((id) => id !== option.id),
+                )
+              }
+            />
+            {option.label}
+          </label>
+        ))}
+      </fieldset>
+      <div className="self-start border-l-2 border-primary pl-6">
+        <div aria-live="polite" aria-atomic="true">
+          <p className="text-sm text-textSecondary">Suggested package</p>
+          <h3 className="mt-2 text-4xl font-semibold tracking-tight">
+            {plan.name}
+          </h3>
+          <p className="my-4 max-w-md leading-relaxed text-textSecondary">
+            {tier === 2
+              ? "A chatbot or customer accounts need the custom features in Pro."
+              : tier === 1
+                ? "Growth covers up to six pages, analytics and an optional editor."
+                : "Starter covers a single page with an inquiry form."}
+          </p>
+        </div>
+        <Button href={"/contact?" + query.toString()}>
+          Get {plan.name} quote <ArrowRight size={17} aria-hidden />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export default function PricingTiers() {
-  const [view, setView] = useState("Packages");
+  const [needs, setNeeds] = useState<string[]>([]);
+  const [view, setView] = useState("packages");
   return (
     <SectionWrapper className="!py-12 md:!py-16">
-      <div className="mb-7 flex flex-wrap items-center justify-between gap-5">
-        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-          Website packages
-        </h2>
-        <div
-          role="group"
-          aria-label="Pricing view"
-          className="glass flex rounded-full p-1"
-        >
-          {["Packages", "Compare"].map((label) => (
-            <button
-              key={label}
-              type="button"
-              onClick={() => setView(label)}
-              aria-pressed={view === label}
-              className="relative rounded-full px-5 py-2.5 text-sm text-textSecondary hover:text-white aria-pressed:text-white"
-            >
-              {view === label && (
-                <motion.span
-                  layoutId="plan-view"
-                  className="nav-selection"
-                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                />
-              )}
-              <span className="relative">{label}</span>
-            </button>
-          ))}
+      <Tabs.Root value={view} onValueChange={setView}>
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-5">
+          <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
+            Website packages
+          </h2>
+          <Tabs.List
+            aria-label="Pricing view"
+            className="flex rounded-md border border-border p-1"
+          >
+            {[
+              ["packages", "Packages"],
+              ["compare", "Compare"],
+              ["finder", "Help me choose"],
+            ].map(([id, label]) => (
+              <Tabs.Trigger
+                key={id}
+                value={id}
+                className="relative min-h-11 rounded px-2 py-2.5 text-xs min-[375px]:text-sm sm:px-4 text-textSecondary hover:text-white data-[state=active]:text-white"
+              >
+                {view === id && (
+                  <motion.span
+                    layoutId="plan-view"
+                    className="nav-selection"
+                    transition={{ duration: 0.2, ease: [0.2, 0.75, 0.25, 1] }}
+                  />
+                )}
+                <span className="relative">{label}</span>
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
         </div>
-      </div>
-      {view === "Compare" ? (
-        <Comparison />
-      ) : (
-        <div className="grid gap-5 lg:grid-cols-3">
+        <Tabs.Content value="packages" className="border-b border-border">
           {tiers.map((tier) => (
-            <TierCard key={tier.name} tier={tier} />
+            <PackageRow key={tier.name} tier={tier} />
           ))}
-        </div>
-      )}
-      <p className="mt-7 text-center text-sm text-textSecondary">
+        </Tabs.Content>
+        <Tabs.Content value="compare">
+          <Comparison />
+        </Tabs.Content>
+        <Tabs.Content value="finder">
+          <Finder needs={needs} onChange={setNeeds} />
+        </Tabs.Content>
+      </Tabs.Root>
+      <p className="mt-7 text-sm text-textSecondary">
         Monthly retainers available for hosting, updates, and chatbot tuning.
       </p>
     </SectionWrapper>

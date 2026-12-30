@@ -1,11 +1,11 @@
 export type Service = {
   id: string;
   projectType: "website" | "ai-chatbot" | "social-media";
-  number: string;
+
   title: string;
   tagline: string;
   description: string;
-  accentColor: string;
+
   features: { title: string; description: string }[];
   idealFor: string[];
   process: string[];
@@ -15,17 +15,17 @@ export const services: Service[] = [
   {
     id: "web-development",
     projectType: "website",
-    number: "01",
-    title: "Web Development",
-    tagline: "Your website should work as hard as you do.",
+
+    title: "Web development",
+    tagline:
+      "Show your services, publish your work and give customers a way to request a quote.",
     description:
-      "We build custom websites and web applications using React and Next.js — the same technology stack used by the world's fastest websites. No drag-and-drop builders, no WordPress themes. Just clean, fast, custom code built around your business.",
-    accentColor: "#76D3FF",
+      "We design and build business websites, landing pages and web applications with React and Next.js.",
     features: [
       {
         title: "Business websites",
         description:
-          "Multi-page sites for service businesses — built for SEO, speed, and conversions.",
+          "Separate pages for your services, past work and contact details.",
       },
       {
         title: "Landing pages",
@@ -33,14 +33,14 @@ export const services: Service[] = [
           "Single-purpose pages designed to capture leads or promote a specific offer.",
       },
       {
-        title: "Full-stack web apps",
+        title: "Web applications",
         description:
-          "Custom applications with databases, user auth, dashboards, and more.",
+          "Custom applications with databases, sign-in and dashboards.",
       },
       {
         title: "Mobile-first design",
         description:
-          "Every site looks and works perfectly on phones, tablets, and desktops.",
+          "We test layouts and forms on phones, tablets and desktops.",
       },
     ],
     idealFor: [
@@ -62,40 +62,37 @@ export const services: Service[] = [
   {
     id: "ai-chatbots",
     projectType: "ai-chatbot",
-    number: "02",
-    title: "AI Chatbots",
+
+    title: "AI chatbots",
     tagline:
-      "Answer questions, capture leads, and book appointments — automatically.",
+      "Answer recurring questions and book appointments through your website.",
     description:
-      "We build custom AI chatbots and embed them directly on your website. Your customers get instant answers 24/7. You get qualified leads and booked appointments without lifting a finger.",
-    accentColor: "#B09DFF",
+      "We use your service descriptions, pricing and policies to build a chatbot. You review its answers before it goes live.",
     features: [
       {
         title: "Lead capture",
         description:
-          "Chatbot qualifies visitors and collects their info before passing them to you.",
+          "Ask what a visitor needs and collect contact details for your team.",
       },
       {
         title: "FAQ automation",
         description:
-          "Handles your most common questions so your team doesn't have to.",
+          "Answer questions about opening hours, availability and service areas.",
       },
       {
         title: "Appointment booking",
-        description:
-          "Integrated scheduling so customers can book directly through the chat.",
+        description: "Let visitors choose an available time in the chat.",
       },
       {
-        title: "Custom trained",
-        description:
-          "Trained on your business — your services, your prices, your tone.",
+        title: "Business information",
+        description: "Uses the service details and pricing you approve.",
       },
     ],
     idealFor: [
-      "Any business that gets repetitive inquiries",
+      "Teams answering recurring questions",
       "Service businesses with appointment scheduling",
       "E-commerce stores",
-      "Businesses open outside 9-5",
+      "After-hours services",
     ],
     process: [
       "Define use cases",
@@ -108,12 +105,12 @@ export const services: Service[] = [
   {
     id: "social-media",
     projectType: "social-media",
-    number: "03",
-    title: "Social Media Setup",
-    tagline: "Show up professionally on every platform from day one.",
+
+    title: "Social media setup",
+    tagline:
+      "Launch your business profiles with matching photos, bios and a first set of posts.",
     description:
-      "We handle the setup, branding, and launch of your social media presence so you can focus on running your business. Whether you're starting from scratch or rebranding, we build profiles that make a strong first impression.",
-    accentColor: "#76D3FF",
+      "We set up profiles for a new business or update existing pages to match a new name, website or visual identity.",
     features: [
       {
         title: "Profile creation",
@@ -126,12 +123,12 @@ export const services: Service[] = [
           "Profile photos, cover images, and bios that match your website brand.",
       },
       {
-        title: "Content kickoff",
+        title: "Launch posts",
         description:
-          "First batch of posts to launch your page with real content.",
+          "An opening set of posts introducing your business and services.",
       },
       {
-        title: "Strategy brief",
+        title: "Posting schedule",
         description:
           "A simple content plan so you know what to post and how often.",
       },
@@ -140,7 +137,7 @@ export const services: Service[] = [
       "New businesses launching their presence",
       "Existing businesses rebranding",
       "Businesses with no social presence",
-      "Anyone who wants to look professional online",
+      "Local shops opening a new location",
     ],
     process: [
       "Brand intake",

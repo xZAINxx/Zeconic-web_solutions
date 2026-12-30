@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Pricing | Zeconic Web Solutions" },
   description:
-    "Simple, transparent pricing for web development, AI chatbots, and social media setup.",
+    "Compare website packages and request a quote for web development, AI chatbots or social media setup.",
 };
 
 export default function PricingPage() {
@@ -16,7 +16,7 @@ export default function PricingPage() {
       <PricingHero />
       <PricingTiers />
       <PricingFAQ />
-      <CTABanner />
+      <CTABanner showPricing={false} />
     </>
   );
 }

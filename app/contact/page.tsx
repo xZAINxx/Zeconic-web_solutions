@@ -1,3 +1,4 @@
+import { getScope } from "@/lib/scope";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactHero from "@/components/contact/ContactHero";
 import type { Metadata } from "next";
@@ -21,8 +22,18 @@ export default function ContactPage({ searchParams }: { searchParams: Query }) {
     ["website", "ai-chatbot", "social-media"].includes(service)
       ? service
       : "";
+  const { selected } = getScope(
+    typeof searchParams.needs === "string" ? searchParams.needs.split(",") : [],
+  );
+  const extras = selected.length
+    ? "I need " +
+      new Intl.ListFormat("en-US").format(
+        selected.map((option) => option.detail),
+      ) +
+      ". "
+    : "";
   const message = selection
-    ? `I’d like a quote for the ${selection} package. `
+    ? `I’d like a quote for the ${selection} package. ${extras}`
     : request === "call"
       ? "I’d like to schedule a discovery call. "
       : "";

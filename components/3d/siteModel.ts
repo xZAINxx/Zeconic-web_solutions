@@ -3,7 +3,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 
 type Paint = (ctx: CanvasRenderingContext2D) => void;
 
-// Draw the browser chrome and prototype once. Scrubbing moves meshes, not pixels.
+// Draw the project base and prototype once. Scrubbing moves meshes, not pixels.
 function texture(width: number, height: number, paint: Paint) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -23,7 +23,7 @@ function rect(
   w: number,
   h: number,
   r: number,
-  color: string | CanvasGradient,
+  color: string,
 ) {
   ctx.fillStyle = color;
   ctx.beginPath();
@@ -31,22 +31,11 @@ function rect(
   ctx.fill();
 }
 
-function windowFrame(ctx: CanvasRenderingContext2D) {
-  const tint = ctx.createLinearGradient(0, 0, 1200, 760);
-  tint.addColorStop(0, "#263b60");
-  tint.addColorStop(1, "#100e25");
-  rect(ctx, 0, 0, 1200, 760, 30, tint);
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = "#9fbdffad";
-  ctx.stroke();
-  ["#86dcff", "#849aff", "#d6adff"].forEach((color, i) =>
-    rect(ctx, 36 + i * 32, 35, 17, 17, 9, color),
-  );
-  rect(ctx, 315, 19, 570, 49, 25, "#070f2088");
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#d6e4ff";
-  ctx.font = "24px monospace";
-  ctx.fillText("atifsolutionsca.com", 600, 52);
+function projectBase(ctx: CanvasRenderingContext2D) {
+  rect(ctx, 0, 0, 1200, 760, 24, "#101d2f");
+  ctx.fillStyle = "#c4d3e8";
+  ctx.font = "500 32px sans-serif";
+  ctx.fillText("Atif Solutions", 28, 54);
 }
 
 function blueprint(ctx: CanvasRenderingContext2D) {
@@ -153,7 +142,7 @@ export function createSiteModel(
       edge.opacity = face.opacity = opacity;
     };
   }
-  const frame = panel(texture(1200, 760, windowFrame), 4.8, 3.04, 0.15);
+  const frame = panel(texture(1200, 760, projectBase), 4.8, 3.04, 0.15);
   const wire = panel(texture(1160, 644, blueprint), 4.64, 2.576, 0.04);
   const site = panel(
     texture(1392, 773, (ctx) => ctx.drawImage(screenshot, 0, 0, 1392, 773)),

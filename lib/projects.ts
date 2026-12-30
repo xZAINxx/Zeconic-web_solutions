@@ -4,9 +4,7 @@ export type Project = {
   url: string;
   displayUrl: string;
   description: string;
-  tags: string[];
-  screenshotPath: string | null;
-  isPlaceholder?: boolean;
+  screenshotPath: string;
 };
 
 export const projects: Project[] = [
@@ -16,8 +14,7 @@ export const projects: Project[] = [
     url: "https://atifsolutionsca.com",
     displayUrl: "atifsolutionsca.com",
     description:
-      "Professional business website for a Canadian solutions company. Clean, conversion-focused layout with clear service presentation.",
-    tags: ["Business website", "React", "Responsive"],
+      "A Toronto studio lays out its mobile, web and software services alongside links to its work and client list.",
     screenshotPath: "/screenshots/atifsolutions.png",
   },
   {
@@ -26,8 +23,7 @@ export const projects: Project[] = [
     url: "https://zahelle.com",
     displayUrl: "zahelle.com",
     description:
-      "Editorial brand site for a luxury textile collection. Bilingual EN/FR, magazine-grade typography, and a quiet visual rhythm built to make a premium product feel premium.",
-    tags: ["Brand site", "Bilingual", "Editorial"],
+      "An English and French collection site pairs close-up product photography with the story behind a cotton towel line.",
     screenshotPath: "/screenshots/zahelle.png",
   },
   {
@@ -36,8 +32,7 @@ export const projects: Project[] = [
     url: "https://walicont.com",
     displayUrl: "walicont.com",
     description:
-      "Clean, professional site designed to establish credibility and drive client inquiries for a growing business.",
-    tags: ["Business website", "React", "SEO-optimized"],
+      "A mechanical contractor presents its HVAC and industrial projects in Saudi Arabia and invites visitors to request a consultation.",
     screenshotPath: "/screenshots/walicont.png",
   },
   {
@@ -46,19 +41,7 @@ export const projects: Project[] = [
     url: "https://whjitti.com",
     displayUrl: "whjitti.com",
     description:
-      "Modern web presence built for performance and clarity. Mobile-first design optimized for lead generation.",
-    tags: ["Business website", "Next.js", "Mobile-first"],
+      "An Arabic-language site with right-to-left navigation for people and businesses looking for help with government paperwork.",
     screenshotPath: "/screenshots/whjitti.png",
-  },
-  {
-    id: "coming-soon",
-    name: "Your business?",
-    url: "/contact",
-    displayUrl: "Next project",
-    description:
-      "We're always looking for the next great project. If you're a small business ready to grow online, let's talk.",
-    tags: ["Available now"],
-    screenshotPath: null,
-    isPlaceholder: true,
   },
 ];

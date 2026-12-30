@@ -65,7 +65,7 @@ export async function POST(req: Request) {
     const { error } = await resend.emails.send({
       from,
       to,
-      subject: `New lead from ${name} — ${projectType}`,
+      subject: `Project inquiry from ${name} (${projectType})`,
       replyTo: email,
       html: buildContactEmailHtml(payload),
       text: buildContactEmailText(payload),
