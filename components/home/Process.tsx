@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
+import { ProcessScene } from "./ProcessScene";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 
 const steps = [
@@ -31,7 +32,7 @@ const steps = [
     title: "Launch",
     blurb:
       "We publish your site, walk you through the handoff, and help with any final adjustments.",
-    duration: "Day 12",
+    duration: "Days 11–12",
   },
 ];
 
@@ -39,66 +40,85 @@ export function Process() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 0.7", "end 0.4"],
+    offset: ["start start", "end end"],
   });
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const [active, setActive] = useState(0);
+  const day = useTransform(
+    scrollYProgress,
+    [0, 1 / 6, 1 / 3, 1 / 2, 2 / 3, 5 / 6, 1],
+    [1, 1.5, 3, 4.5, 8, 10.5, 12],
+  );
+  const dayLabel = useTransform(day, (value) =>
+    String(Math.round(value)).padStart(2, "0"),
+  );
+  const fill = useTransform(day, (value) => value / 12);
+
+  useEffect(() => {
+    function sync(value: number) {
+      setActive(Math.round(value * (steps.length - 1)));
+    }
+    sync(scrollYProgress.get());
+    return scrollYProgress.on("change", sync);
+  }, [scrollYProgress]);
 
   return (
-    <SectionWrapper className="relative">
-      <div className="mb-16 flex flex-col items-start gap-3">
-        <span className="eyebrow text-textTertiary">
-          <span className="text-accent">●</span>&nbsp; How we work
-        </span>
-        <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.05] tracking-tight text-textPrimary">
-          From call to launch in{" "}
-          <span className="aurora-text">about two weeks.</span>
-        </h2>
-        <p className="max-w-2xl text-[15px] leading-relaxed text-textSecondary">
-          Here’s a sample timeline for a small website. Larger projects take longer.
-        </p>
-      </div>
-
-      <div ref={ref} className="relative pl-12 md:pl-16">
-        <div className="absolute left-4 top-0 h-full w-px bg-white/[0.06] md:left-6" />
-        <motion.div
-          className="absolute left-4 top-0 w-px motion-reduce:!h-full origin-top bg-gradient-to-b from-primary via-accent to-magenta md:left-6"
-          style={{ height: lineHeight }}
-        />
-
-        <div className="space-y-14 md:space-y-20">
+    <SectionWrapper className="!pb-12" aria-labelledby="process-title">
+      <span className="eyebrow text-textTertiary">
+        <span className="text-accent">●</span>&nbsp; How we work
+      </span>
+      <h2
+        id="process-title"
+        className="mt-3 text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.05] tracking-tight"
+      >
+        From call to launch in{" "}
+        <span className="aurora-text">about two weeks.</span>
+      </h2>
+      <p className="mt-4 max-w-2xl text-textSecondary">
+        Here’s a sample timeline for a small website. Larger projects take
+        longer.
+      </p>
+      <div className="process-story" ref={ref}>
+        <div className="process-visual" aria-hidden>
+          <ProcessScene progress={scrollYProgress} />
+          <div className="process-meter">
+            <span>
+              Day <motion.span>{dayLabel}</motion.span> / 12
+            </span>
+            <div className="h-0.5 flex-1 rounded-full bg-white/15">
+              <motion.div
+                className="h-full origin-left bg-gradient-to-r from-primary to-accent"
+                style={{ scaleX: fill }}
+              />
+            </div>
+            <span className="text-textPrimary">{steps[active].title}</span>
+          </div>
+        </div>
+        <ol className="process-steps">
           {steps.map((step, i) => (
-            <motion.div
+            <li
+              className="process-step"
               key={step.number}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: i * 0.05 }}
-              className="relative"
+              data-current={active === i}
             >
-              <div className="absolute -left-12 top-1 flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.10] bg-surface md:-left-16 md:h-10 md:w-10">
-                <div className="h-1.5 w-1.5 rounded-full bg-primary md:h-2 md:w-2" />
-                <div className="absolute inset-0 rounded-full bg-primary/20 blur-md" />
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary">
-                    {step.number}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-textTertiary">
-                    {step.duration}
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl font-semibold text-textPrimary md:text-3xl">
+              <motion.div
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.36, ease: "easeOut" }}
+              >
+                <p className="font-mono text-xs uppercase tracking-widest text-primary">
+                  {step.number} &nbsp; / &nbsp; {step.duration}
+                </p>
+                <h3 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
                   {step.title}
                 </h3>
-                <p className="max-w-2xl text-[15px] leading-relaxed text-textSecondary">
+                <p className="mt-4 max-w-md leading-relaxed text-textSecondary md:text-lg">
                   {step.blurb}
                 </p>
-              </div>
-            </motion.div>
+              </motion.div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </SectionWrapper>
   );

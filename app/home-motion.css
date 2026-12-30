@@ -1,0 +1,205 @@
+.work-story {
+  position: relative;
+}
+.work-content {
+  margin-inline: auto;
+  width: min(1184px, 100% - 2 * var(--gutter));
+  padding-block: 72px;
+}
+.work-track {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+.work-controls {
+  display: none;
+}
+@media (max-width: 767px) {
+  .work-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Only pin when two project previews and the controls fit below the header. */
+@media (min-width: 960px) and (min-height: 700px) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .work-story {
+    height: calc(100vh + min(88vw, 1184px));
+  }
+  .work-stage {
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    padding-top: 88px;
+  }
+  .work-content {
+    width: min(1184px, 100% - 2 * var(--gutter), 145vh);
+    padding-block: 0;
+  }
+  .work-window {
+    overflow: clip;
+    overflow-clip-margin: 6px;
+  }
+  .work-track {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(50% - 12px);
+    will-change: transform;
+  }
+  .work-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+  }
+  .work-controls [aria-disabled="true"] {
+    opacity: 0.45;
+  }
+}
+
+.process-visual {
+  display: none;
+}
+.process-steps {
+  padding: 56px 0 0 10px;
+}
+.process-step {
+  position: relative;
+  padding: 0 0 56px 32px;
+  border-left: 1px solid var(--line);
+}
+.process-step::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: -6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgb(var(--primary));
+  box-shadow:
+    0 0 0 6px #71b9ff14,
+    0 0 20px #318aff73;
+}
+@media (min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) and (scripting: enabled),
+  (min-width: 360px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .process-story {
+    position: relative;
+    display: grid;
+    grid-template-columns: 55% 40%;
+    gap: 5%;
+  }
+  .process-visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-top: 88px;
+  }
+  .process-scene {
+    width: min(100%, 86vh);
+    aspect-ratio: 1.33;
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse, #28386b6b, transparent 70%);
+  }
+  .process-scene::before {
+    content: "";
+    position: absolute;
+    inset: -4%;
+    background: radial-gradient(#82b2ff50 1px, transparent 1px) center / 20px
+      20px;
+    mask-image: radial-gradient(ellipse, #000 30%, transparent 72%);
+  }
+  .process-scene img {
+    position: absolute;
+    width: 79%;
+    transition: opacity 0.22s;
+  }
+  .process-scene canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.22s;
+  }
+  .process-meter {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: min(84%, 72vh);
+    font:
+      12px var(--font-geist-mono),
+      monospace;
+    letter-spacing: 0.08em;
+    color: rgb(var(--secondary));
+    text-transform: uppercase;
+  }
+  .process-meter > span:last-child {
+    text-align: right;
+    width: 11ch;
+  }
+  /* Center the first and last steps against the sticky preview at both ends. */
+  .process-steps {
+    padding: calc(24vh + 44px) 0 calc(24vh - 44px);
+  }
+  .process-step {
+    height: 52vh;
+    padding: 0 0 0 42px;
+    display: flex;
+    align-items: center;
+  }
+  .process-step::before {
+    top: calc(50% - 5px);
+    transition:
+      background 0.2s,
+      box-shadow 0.2s;
+  }
+  .process-step[data-current="false"]::before {
+    background: #61759a;
+    box-shadow: 0 0 0 6px #71b9ff09;
+  }
+  .process-step[data-current="true"] h3 {
+    color: rgb(var(--primary));
+  }
+  .process-step h3 {
+    transition: color 0.2s;
+  }
+
+  @media (max-width: 899px) {
+    .process-story {
+      display: block;
+    }
+    .process-visual {
+      top: 0;
+      z-index: 1;
+      height: 48svh;
+      padding: 76px 0 16px;
+      background: rgb(var(--bg));
+      box-shadow: 0 18px 16px -6px rgb(var(--bg));
+    }
+    .process-scene {
+      width: min(100%, calc((48svh - 115px) * 1.33));
+    }
+    .process-meter {
+      width: min(100%, 440px);
+      font-size: 11px;
+    }
+    .process-steps {
+      padding: 0 0 0 10px;
+    }
+    .process-step {
+      padding-left: 25px;
+      height: 52svh;
+    }
+    .process-step::before {
+      top: calc(50% - 5px);
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import PageTransition from "@/components/ui/PageTransition";
 import { geist, geistMono } from "@/lib/fonts";
 import "./globals.css";
+import "./home-motion.css";
 
 export const metadata: Metadata = {
   title: {

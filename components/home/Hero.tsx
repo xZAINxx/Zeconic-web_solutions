@@ -1,10 +1,22 @@
+"use client";
+
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 
 export function Hero() {
+  const hero = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: hero,
+    offset: ["start start", "end start"],
+  });
+  const drift = useTransform(scrollYProgress, [0, 1], ["0%", "19%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.24, 0.88], [1, 1, 0.12]);
+
   return (
-    <section className="studio-hero" aria-labelledby="hero-title">
+    <section ref={hero} className="studio-hero" aria-labelledby="hero-title">
       <SectionWrapper as="div" className="hero-layout">
         <div className="hero-copy">
           <p className="availability">
@@ -65,13 +77,18 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-art" aria-hidden>
-          <Image
-            src="/zeconic-glass.webp"
-            alt=""
-            priority
-            fill
-            sizes="(min-width: 1280px) 770px, (min-width: 768px) 57vw, 100vw"
-          />
+          <motion.div
+            className="relative h-full motion-reduce:!transform-none motion-reduce:!opacity-100"
+            style={{ y: drift, opacity: fade }}
+          >
+            <Image
+              src="/zeconic-glass.webp"
+              alt=""
+              priority
+              fill
+              sizes="(min-width: 1280px) 770px, (min-width: 768px) 57vw, 100vw"
+            />
+          </motion.div>
         </div>
       </SectionWrapper>
     </section>
