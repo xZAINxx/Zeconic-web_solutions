@@ -3,8 +3,7 @@ import { Chatbase } from "@/components/chat/Chatbase";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import PageTransition from "@/components/ui/PageTransition";
-import ScrollToTop from "@/components/ui/ScrollToTop";
-import { inter, jetbrainsMono, syne } from "@/lib/fonts";
+import { geist, geistMono } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -44,11 +43,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${syne.variable} ${inter.variable} ${jetbrainsMono.variable} min-h-screen bg-background font-body text-textPrimary antialiased`}
+        className={`${geist.variable} ${geistMono.variable} min-h-screen bg-background font-body text-textPrimary antialiased`}
       >
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Navbar />
-        <main className="min-h-screen">
-          <ScrollToTop />
+        <main id="main" tabIndex={-1} className="min-h-screen">
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />

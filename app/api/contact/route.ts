@@ -27,31 +27,36 @@ export async function POST(req: Request) {
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !to || !from) {
-    return serverError(
-      "Contact form is not configured. Missing one of RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL.",
-    );
-  }
-
-  let body: Partial<ContactPayload>;
+  let body: unknown;
   try {
     body = await req.json();
   } catch {
     return badRequest("Invalid JSON body.");
   }
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    return badRequest("Invalid contact details.");
 
-  const name = (body.name ?? "").toString().trim();
-  const email = (body.email ?? "").toString().trim();
-  const projectType = (body.projectType ?? "").toString().trim();
-  const message = (body.message ?? "").toString().trim();
+  const field = (key: keyof ContactPayload) => {
+    const value = (body as Partial<ContactPayload>)[key];
+    return typeof value === "string" ? value.trim() : "";
+  };
+  const name = field("name");
+  const email = field("email");
+  const projectType = field("projectType");
+  const message = field("message");
 
-  if (!name || name.length > 200) return badRequest("Name is required.");
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  if (!name || name.length > 200 || /[\r\n]/.test(name))
+    return badRequest("Name is required.");
+  if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     return badRequest("A valid email is required.");
   if (!ALLOWED_PROJECT_TYPES.has(projectType))
     return badRequest("Project type is required.");
   if (!message || message.length < 5 || message.length > 5000)
     return badRequest("Message must be between 5 and 5000 characters.");
+
+  const deliveryError =
+    "We couldn’t send your message. Please try again later or contact us directly.";
+  if (!apiKey || !to || !from) return serverError(deliveryError);
 
   const payload: ContactPayload = { name, email, projectType, message };
 
@@ -68,12 +73,12 @@ export async function POST(req: Request) {
 
     if (error) {
       console.error("Resend error:", error);
-      return serverError(error.message || "Email delivery failed.");
+      return serverError(deliveryError);
     }
 
     return Response.json({ ok: true });
   } catch (err) {
     console.error("Contact POST exception:", err);
-    return serverError("Unexpected server error.");
+    return serverError(deliveryError);
   }
 }

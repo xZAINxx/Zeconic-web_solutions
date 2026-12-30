@@ -108,9 +108,9 @@ export default function AboutContent() {
                     }`}
                   />
                   <div>
-                    <h4 className="font-display text-base font-semibold text-textPrimary">
+                    <h3 className="font-display text-base font-semibold text-textPrimary">
                       {v.title}
-                    </h4>
+                    </h3>
                     <p className="mt-2 text-[14px] leading-relaxed text-textSecondary">
                       {v.desc}
                     </p>

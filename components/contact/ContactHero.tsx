@@ -1,20 +1,15 @@
-"use client";
-
 import { PageHero } from "@/components/ui/PageHero";
 
 export default function ContactHero() {
   return (
     <PageHero
-      eyebrow="Get in touch"
-      accentDot="magenta"
-      variant="beams"
+      eyebrow="Contact"
       title={
         <>
-          Let&apos;s build{" "}
-          <span className="aurora-text">something great.</span>
+          Let’s talk about <span className="aurora-text">your project.</span>
         </>
       }
-      blurb="Tell us about your project. We'll review your message and get back within one business day."
+      blurb="Send a few details and we’ll get back to you within one business day."
     />
   );
 }

@@ -50,7 +50,7 @@ export function PortfolioTeaser() {
                 }
                 className="block"
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/[0.06] bg-surface">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/[0.06] bg-surface">
                   {/* Glow on hover */}
                   <div
                     className="pointer-events-none absolute -inset-px -z-10 rounded-2xl opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-80"
@@ -69,25 +69,25 @@ export function PortfolioTeaser() {
                       alt={project.name}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      className="object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.025]"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-textTertiary">
                       Coming soon
                     </div>
                   )}
-                  <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-bgDeep to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-bgDeep/40 to-transparent" />
                 </div>
                 <div className="mt-5 flex items-start justify-between gap-3">
                   <div>
-                    <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-textTertiary">
+                    <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-textTertiary">
                       {project.displayUrl}
                     </div>
                     <div className="mt-1 font-display text-xl font-semibold text-textPrimary">
                       {project.name}
                     </div>
                   </div>
-                  <span className="mt-1 text-textTertiary transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary">
+                  <span className="mt-1 text-textTertiary transition-all duration-300 motion-safe:group-hover:translate-x-1 group-hover:text-primary">
                     ↗
                   </span>
                 </div>

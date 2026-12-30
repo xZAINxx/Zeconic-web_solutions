@@ -1,7 +1,7 @@
 "use client";
 
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 
 type Faq = { q: string; a: string };
@@ -9,11 +9,11 @@ type Faq = { q: string; a: string };
 const faqs: Faq[] = [
   {
     q: "How long does a website take to build?",
-    a: "Most business websites take 2–4 weeks from kickoff to launch. More complex projects or full-stack apps may take 6–8 weeks. We'll give you a realistic timeline in your proposal.",
+    a: "A small site can launch in about two weeks. Allow 2–4 weeks for a larger business website and 6–8 weeks for a complex project or full-stack app. We'll give you a realistic timeline in your proposal.",
   },
   {
     q: "Do I need to pay for hosting separately?",
-    a: "We deploy to Vercel, which has a generous free tier that covers most small business sites. If your project needs a paid plan, we'll let you know upfront. Domain registration is separate.",
+    a: "We deploy to Vercel and confirm any hosting fees in your proposal. Domain registration is separate.",
   },
   {
     q: "Can I update my website myself after it's live?",
@@ -44,6 +44,7 @@ function FAQRow({
   isOpen: boolean;
   onToggle: () => void;
 }) {
+  const reduced = useReducedMotion();
   return (
     <motion.div
       layout
@@ -60,7 +61,9 @@ function FAQRow({
       <button
         type="button"
         onClick={onToggle}
-        className="flex w-full items-center gap-4 px-6 py-5 text-left"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? `answer-${index}` : undefined}
+        className="flex w-full items-center gap-4 px-6 py-5 text-left focus-visible:outline-offset-[-3px]"
       >
         <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-textTertiary">
           {String(index + 1).padStart(2, "0")}
@@ -94,10 +97,14 @@ function FAQRow({
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
+            id={`answer-${index}`}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: reduced ? 0 : 0.24,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="overflow-hidden"
           >
             <div className="px-6 pb-6">
@@ -118,7 +125,7 @@ export default function PricingFAQ() {
 
   return (
     <section className="relative border-t border-white/[0.05]">
-      <SectionWrapper className="max-w-3xl">
+      <SectionWrapper className="!max-w-4xl">
         <div className="mb-12 text-center">
           <span className="eyebrow text-textTertiary">
             <span className="text-magenta">●</span>&nbsp; FAQ

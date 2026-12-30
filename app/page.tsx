@@ -11,8 +11,8 @@ export default function Home() {
     <>
       <Hero />
       <TrustStrip />
-      <ServicesPreview />
       <PortfolioTeaser />
+      <ServicesPreview />
       <Testimonials />
       <Process />
       <CTABanner />

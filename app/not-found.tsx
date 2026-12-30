@@ -1,14 +1,13 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import VantaNet from "@/components/ui/VantaNet";
 import Link from "next/link";
 
 export default function NotFound() {
   return (
     <div className="relative flex min-h-[calc(100dvh-4rem)] flex-col items-center justify-center overflow-hidden bg-background px-6 md:min-h-[calc(100dvh-4.25rem)]">
       <div className="pointer-events-none absolute inset-0 z-0">
-        <VantaNet className="h-full w-full" />
+        <div className="page-aura h-full" />
       </div>
 
       <div

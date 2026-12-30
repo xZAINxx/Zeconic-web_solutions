@@ -88,7 +88,7 @@ export default function FeaturedProject() {
                   zeconic.com
                 </div>
               </div>
-              <div className="relative aspect-[16/10] overflow-hidden bg-background">
+              <div className="relative aspect-[16/9] overflow-hidden bg-background">
                 <Image
                   src="/screenshots/zeconic.png"
                   alt="Zeconic.com homepage screenshot"

@@ -66,13 +66,12 @@ export function ServicesPreview() {
           Three services. <span className="aurora-text">One studio.</span>
         </h2>
         <p className="max-w-2xl text-[15px] leading-relaxed text-textSecondary">
-          Every project ships fast, looks designed, and is built to grow with
-          you. Pick one — or stack all three.
+          Choose a service to see what’s included and how we work.
         </p>
       </div>
 
       <motion.div
-        className="grid grid-cols-1 gap-5 md:grid-cols-3"
+        className="grid grid-cols-1 gap-5 lg:grid-cols-3"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
@@ -82,7 +81,7 @@ export function ServicesPreview() {
           <motion.div key={c.number} variants={cardVariants}>
             <Link
               href={c.href}
-              className="group relative block h-full overflow-hidden rounded-2xl border border-white/[0.06] bg-surface/60 p-7 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-white/[0.14] hover:bg-surface/80"
+              className="group relative block h-full overflow-hidden rounded-2xl border border-white/[0.06] bg-surface/60 p-7 backdrop-blur-sm transition-all duration-200 motion-safe:hover:-translate-y-1 hover:border-white/[0.14] hover:bg-surface/80"
             >
               <div
                 className={`pointer-events-none absolute -inset-px -z-10 rounded-2xl bg-gradient-to-br opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100 ${c.accent}`}
@@ -91,7 +90,7 @@ export function ServicesPreview() {
                 <span className="font-mono text-[11px] tracking-[0.18em] text-textTertiary">
                   {c.number} / 03
                 </span>
-                <span className="text-textTertiary transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary">
+                <span className="text-textTertiary transition-all duration-300 motion-safe:group-hover:translate-x-1 group-hover:text-primary">
                   →
                 </span>
               </div>

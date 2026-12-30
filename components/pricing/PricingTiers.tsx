@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/Button";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { motion } from "framer-motion";
+import { useState } from "react";
 
 const tiers = [
   {
@@ -18,10 +19,8 @@ const tiers = [
       "Vercel deployment",
       "2 revision rounds",
     ],
-    cta: "Request a quote",
     featured: false,
-    accentColor: "#00E5FF",
-    accentClass: "primary",
+    accentColor: "#76D3FF",
   },
   {
     name: "Growth",
@@ -38,10 +37,8 @@ const tiers = [
       "3 revision rounds",
       "30 days post-launch support",
     ],
-    cta: "Request a quote",
     featured: true,
-    accentColor: "#7B61FF",
-    accentClass: "accent",
+    accentColor: "#B09DFF",
   },
   {
     name: "Pro",
@@ -57,148 +54,181 @@ const tiers = [
       "Monthly retainer available",
       "Priority support",
     ],
-    cta: "Request a quote",
     featured: false,
-    accentColor: "#FF4FD8",
-    accentClass: "magenta",
+    accentColor: "#E89DFF",
   },
 ] as const;
 
 type Tier = (typeof tiers)[number];
 
-function TierCard({ tier, index }: { tier: Tier; index: number }) {
+const comparison = [
+  ["Website", "Single page", "Up to 6 pages", "Custom site or app"],
+  ["Revisions", "2 rounds", "3 rounds", "3 rounds"],
+  ["SEO", "Basic setup", "Optimized", "Optimized"],
+  ["Analytics", "—", "Included", "Included"],
+  ["CMS", "—", "Optional", "Optional"],
+  ["AI chatbot", "—", "—", "Custom trained"],
+  ["Support", "—", "30 days", "Priority"],
+];
+
+function QuoteLink({ tier }: { tier: Tier }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: index * 0.1 }}
-      viewport={{ once: true }}
-      className={`relative flex flex-col rounded-2xl border backdrop-blur-sm ${
+    <Button
+      variant={tier.featured ? "aurora" : "secondary"}
+      href={`/contact?plan=${tier.name}`}
+      aria-label={`Request a quote for ${tier.name}`}
+      className="w-full"
+    >
+      Request a quote →
+    </Button>
+  );
+}
+
+function Comparison() {
+  return (
+    <div className="plan-comparison">
+      <table>
+        <caption className="sr-only">
+          Website packages compared by feature
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            {tiers.map((tier) => (
+              <th key={tier.name} scope="col">
+                {tier.name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.map(([feature, ...values]) => (
+            <tr key={feature}>
+              <th scope="row">{feature}</th>
+              {values.map((value, i) => (
+                <td key={tiers[i].name}>
+                  {value === "—" ? (
+                    <span aria-label="Not listed" role="img">
+                      —
+                    </span>
+                  ) : (
+                    value
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="px-4 py-3 text-sm text-textSecondary">
+        A dash means the feature isn’t listed in the package. All plans are
+        custom quoted.
+      </p>
+      <div className="grid gap-3 border-t border-white/10 p-4 sm:grid-cols-3">
+        {tiers.map((tier) => (
+          <Button
+            key={tier.name}
+            variant={tier.featured ? "aurora" : "secondary"}
+            href={`/contact?plan=${tier.name}`}
+          >
+            Get {tier.name} quote →
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TierCard({ tier }: { tier: Tier }) {
+  return (
+    <article
+      className={`flex flex-col gap-6 rounded-2xl border p-6 xl:p-8 ${
         tier.featured
-          ? "scale-[1.02] border-white/[0.10] bg-surface/80"
-          : "border-white/[0.06] bg-surface/50"
+          ? "border-accent/50 bg-accent/[0.08]"
+          : "border-white/10 bg-surface/60"
       }`}
     >
-      {tier.featured && (
-        <>
-          {/* Aurora glow ring */}
-          <div
-            className="pointer-events-none absolute -inset-px -z-10 rounded-2xl opacity-100 blur-2xl"
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-2xl font-semibold tracking-tight">{tier.name}</h3>
+          <span
+            className="rounded-full border px-2.5 py-1 text-xs font-medium"
             style={{
-              background:
-                "linear-gradient(120deg, rgba(0,229,255,0.40), rgba(123,97,255,0.40), rgba(255,79,216,0.30))",
+              color: tier.accentColor,
+              background: tier.accentColor + "12",
+              borderColor: tier.accentColor + "40",
             }}
-            aria-hidden
-          />
-          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-            <span
-              className="rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-textPrimary"
-              style={{
-                background:
-                  "linear-gradient(120deg, #00E5FF, #7B61FF 45%, #FF4FD8)",
-              }}
-            >
-              Most popular
-            </span>
-          </div>
-        </>
-      )}
-
-      <div
-        className="absolute inset-x-0 top-0 h-px rounded-t-2xl"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${tier.accentColor}, transparent)`,
-        }}
-      />
-
-      <div className="flex flex-1 flex-col gap-6 p-8">
-        <div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-2xl font-bold text-textPrimary">
-              {tier.name}
-            </h3>
-            <span
-              className="rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em]"
-              style={{
-                color: tier.accentColor,
-                background: `${tier.accentColor}15`,
-                border: `1px solid ${tier.accentColor}40`,
-              }}
-            >
-              {tier.tagline}
-            </span>
-          </div>
-          <p className="mt-3 text-[14px] leading-relaxed text-textSecondary">
-            {tier.description}
-          </p>
+          >
+            {tier.tagline}
+          </span>
         </div>
-
-        <div className="border-y border-white/[0.06] py-4">
-          <p className="font-display text-[2rem] font-bold leading-none text-textPrimary">
-            Custom quote
-          </p>
-          <p className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-textTertiary">
-            Priced to your scope
-          </p>
-        </div>
-
-        <ul className="flex flex-1 flex-col gap-2.5">
-          {tier.includes.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-textSecondary"
-            >
-              <span
-                style={{ color: tier.accentColor }}
-                className="mt-0.5 shrink-0 text-base leading-none"
-              >
-                ✓
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
-
-        <Button
-          variant={tier.featured ? "aurora" : "secondary"}
-          href="/contact"
-          size="md"
-          className="mt-auto w-full justify-center"
-        >
-          {tier.cta} →
-        </Button>
+        <p className="mt-4 text-sm leading-relaxed text-textSecondary lg:min-h-24">
+          {tier.description}
+        </p>
       </div>
-    </motion.div>
+      <ul className="flex flex-1 flex-col gap-3 border-t border-white/10 pt-6">
+        {tier.includes.map((item) => (
+          <li
+            key={item}
+            className="flex items-start gap-3 text-sm text-textSecondary"
+          >
+            <span aria-hidden style={{ color: tier.accentColor }}>
+              ✓
+            </span>
+            {item}
+          </li>
+        ))}
+      </ul>
+      <QuoteLink tier={tier} />
+    </article>
   );
 }
 
 export default function PricingTiers() {
+  const [view, setView] = useState("Packages");
   return (
-    <section className="relative">
-      <SectionWrapper>
-        <div className="mb-14 text-center">
-          <span className="eyebrow text-textTertiary">
-            <span className="text-accent">●</span>&nbsp; Choose your plan
-          </span>
-          <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.05] tracking-tight text-textPrimary">
-            What&apos;s right{" "}
-            <span className="aurora-text">for your business?</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-textSecondary">
-            Every project starts with a free discovery call. We&apos;ll
-            recommend the right fit after understanding your goals.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 items-start gap-6 py-6 md:grid-cols-3">
-          {tiers.map((tier, i) => (
-            <TierCard key={tier.name} tier={tier} index={i} />
+    <SectionWrapper className="!py-12 md:!py-16">
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-5">
+        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
+          Website packages
+        </h2>
+        <div
+          role="group"
+          aria-label="Pricing view"
+          className="glass flex rounded-full p-1"
+        >
+          {["Packages", "Compare"].map((label) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => setView(label)}
+              aria-pressed={view === label}
+              className="relative rounded-full px-5 py-2.5 text-sm text-textSecondary hover:text-white aria-pressed:text-white"
+            >
+              {view === label && (
+                <motion.span
+                  layoutId="plan-view"
+                  className="nav-selection"
+                  transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                />
+              )}
+              <span className="relative">{label}</span>
+            </button>
           ))}
         </div>
-
-        <p className="mt-10 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-textTertiary">
-          Monthly retainers available · Hosting · Updates · Chatbot tuning
-        </p>
-      </SectionWrapper>
-    </section>
+      </div>
+      {view === "Compare" ? (
+        <Comparison />
+      ) : (
+        <div className="grid gap-5 lg:grid-cols-3">
+          {tiers.map((tier) => (
+            <TierCard key={tier.name} tier={tier} />
+          ))}
+        </div>
+      )}
+      <p className="mt-7 text-center text-sm text-textSecondary">
+        Monthly retainers available for hosting, updates, and chatbot tuning.
+      </p>
+    </SectionWrapper>
   );
 }

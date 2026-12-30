@@ -1,5 +1,6 @@
 export type Service = {
   id: string;
+  projectType: "website" | "ai-chatbot" | "social-media";
   number: string;
   title: string;
   tagline: string;
@@ -13,12 +14,13 @@ export type Service = {
 export const services: Service[] = [
   {
     id: "web-development",
+    projectType: "website",
     number: "01",
     title: "Web Development",
     tagline: "Your website should work as hard as you do.",
     description:
       "We build custom websites and web applications using React and Next.js — the same technology stack used by the world's fastest websites. No drag-and-drop builders, no WordPress themes. Just clean, fast, custom code built around your business.",
-    accentColor: "#00E5FF",
+    accentColor: "#76D3FF",
     features: [
       {
         title: "Business websites",
@@ -59,13 +61,14 @@ export const services: Service[] = [
   },
   {
     id: "ai-chatbots",
+    projectType: "ai-chatbot",
     number: "02",
     title: "AI Chatbots",
     tagline:
       "Answer questions, capture leads, and book appointments — automatically.",
     description:
       "We build custom AI chatbots and embed them directly on your website. Your customers get instant answers 24/7. You get qualified leads and booked appointments without lifting a finger.",
-    accentColor: "#7B61FF",
+    accentColor: "#B09DFF",
     features: [
       {
         title: "Lead capture",
@@ -104,12 +107,13 @@ export const services: Service[] = [
   },
   {
     id: "social-media",
+    projectType: "social-media",
     number: "03",
     title: "Social Media Setup",
     tagline: "Show up professionally on every platform from day one.",
     description:
       "We handle the setup, branding, and launch of your social media presence so you can focus on running your business. Whether you're starting from scratch or rebranding, we build profiles that make a strong first impression.",
-    accentColor: "#00E5FF",
+    accentColor: "#76D3FF",
     features: [
       {
         title: "Profile creation",

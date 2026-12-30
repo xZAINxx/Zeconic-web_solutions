@@ -15,7 +15,7 @@ export default function PortfolioPage() {
       <PortfolioHero />
       <FeaturedProject />
       <ProjectGrid />
-      <CTABanner />
+      <CTABanner showPricing />
     </>
   );
 }

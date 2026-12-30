@@ -1,17 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { testimonials } from "@/lib/testimonials";
-
-const AUTO_ROTATE_MS = 7000;
-
-const accentRing = {
-  primary: "from-primary/40 via-primary/10 to-transparent",
-  accent: "from-accent/40 via-accent/10 to-transparent",
-  magenta: "from-magenta/40 via-magenta/10 to-transparent",
-} as const;
 
 const accentText = {
   primary: "text-primary",
@@ -21,7 +12,7 @@ const accentText = {
 
 function Stars() {
   return (
-    <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+    <div className="flex gap-0.5" role="img" aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}
@@ -41,21 +32,9 @@ function Stars() {
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const total = testimonials.length;
-
-  const next = useCallback(() => setIndex((i) => (i + 1) % total), [total]);
-  const prev = useCallback(
-    () => setIndex((i) => (i - 1 + total) % total),
-    [total],
-  );
-
-  useEffect(() => {
-    if (paused) return;
-    const id = setInterval(next, AUTO_ROTATE_MS);
-    return () => clearInterval(id);
-  }, [paused, next]);
-
+  const next = () => setIndex((i) => (i + 1) % total);
+  const prev = () => setIndex((i) => (i - 1 + total) % total);
   const t = testimonials[index];
 
   return (
@@ -80,126 +59,104 @@ export function Testimonials() {
           </h2>
         </div>
 
-        <div
-          className="relative mx-auto max-w-4xl"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          {/* Card */}
-          <div className="relative">
-            {/* Aurora halo behind active card */}
-            <div
-              className={`pointer-events-none absolute -inset-px -z-10 rounded-3xl bg-gradient-to-br opacity-100 blur-2xl transition-all duration-700 ${accentRing[t.accent]}`}
-            />
+        <div className="relative mx-auto max-w-4xl">
+          <div
+            aria-live="polite"
+            aria-atomic="true"
+            className="glass overflow-hidden rounded-3xl"
+          >
+            <div key={t.id} className="page-enter p-6 md:p-10">
+              <div className="flex items-center justify-between gap-4">
+                <Stars />
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-textTertiary">
+                  {String(index + 1).padStart(2, "0")} /{" "}
+                  {String(total).padStart(2, "0")}
+                </span>
+              </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={t.id}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-surface/60 p-8 backdrop-blur-md md:p-12"
-              >
-                {/* Top accent line */}
+              <blockquote className="mt-7">
+                <p className="font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-medium leading-[1.4] tracking-tight text-textPrimary">
+                  <span className={`mr-1 ${accentText[t.accent]}`}>“</span>
+                  {t.quote}
+                  <span className={`ml-1 ${accentText[t.accent]}`}>”</span>
+                </p>
+              </blockquote>
+
+              <div className="mt-8 flex items-center gap-4 border-t border-white/[0.06] pt-6">
+                {/* Initial avatar */}
                 <div
-                  className="absolute inset-x-0 top-0 h-px"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/[0.10] font-display text-lg font-semibold text-textPrimary"
                   style={{
                     background:
                       t.accent === "primary"
-                        ? "linear-gradient(90deg, transparent, rgba(0,229,255,0.6), transparent)"
+                        ? "linear-gradient(135deg, rgba(0,229,255,0.25), rgba(0,229,255,0.05))"
                         : t.accent === "accent"
-                          ? "linear-gradient(90deg, transparent, rgba(123,97,255,0.6), transparent)"
-                          : "linear-gradient(90deg, transparent, rgba(255,79,216,0.6), transparent)",
+                          ? "linear-gradient(135deg, rgba(123,97,255,0.25), rgba(123,97,255,0.05))"
+                          : "linear-gradient(135deg, rgba(255,79,216,0.25), rgba(255,79,216,0.05))",
                   }}
-                />
-
-                <div className="flex items-center justify-between gap-4">
-                  <Stars />
-                  <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-textTertiary">
-                    {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                  </span>
+                >
+                  {t.initial}
                 </div>
-
-                <blockquote className="mt-7">
-                  <p className="font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-medium leading-[1.4] tracking-tight text-textPrimary">
-                    <span className={`mr-1 ${accentText[t.accent]}`}>“</span>
-                    {t.quote}
-                    <span className={`ml-1 ${accentText[t.accent]}`}>”</span>
-                  </p>
-                </blockquote>
-
-                <div className="mt-8 flex items-center gap-4 border-t border-white/[0.06] pt-6">
-                  {/* Initial avatar */}
-                  <div
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/[0.10] font-display text-lg font-semibold text-textPrimary"
-                    style={{
-                      background:
-                        t.accent === "primary"
-                          ? "linear-gradient(135deg, rgba(0,229,255,0.25), rgba(0,229,255,0.05))"
-                          : t.accent === "accent"
-                            ? "linear-gradient(135deg, rgba(123,97,255,0.25), rgba(123,97,255,0.05))"
-                            : "linear-gradient(135deg, rgba(255,79,216,0.25), rgba(255,79,216,0.05))",
-                    }}
-                  >
-                    {t.initial}
+                <div>
+                  <div className="font-display text-[15px] font-semibold text-textPrimary">
+                    {t.name}
                   </div>
-                  <div>
-                    <div className="font-display text-[15px] font-semibold text-textPrimary">
-                      {t.name}
-                    </div>
-                    <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-textTertiary">
-                      {t.role} · {t.business}
-                    </div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-textTertiary">
+                    {t.role} · {t.business}
                   </div>
                 </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+            </div>
           </div>
-
-          {/* Controls */}
-          <div className="mt-7 flex items-center justify-between">
-            <div className="flex gap-2" role="tablist" aria-label="Select testimonial">
-              {testimonials.map((tt, i) => (
+          <div className="mt-5 flex items-center justify-between gap-2">
+            <div className="flex" role="group" aria-label="Select testimonial">
+              {testimonials.map((review, i) => (
                 <button
-                  key={tt.id}
+                  key={review.id}
                   type="button"
                   onClick={() => setIndex(i)}
-                  className="group relative h-1.5 w-10 overflow-hidden rounded-full bg-white/[0.06] transition-colors hover:bg-white/[0.12]"
+                  className="group flex h-11 w-7 items-center px-0.5 sm:w-11"
                   aria-label={`Testimonial ${i + 1}`}
-                  aria-selected={i === index}
-                  role="tab"
+                  aria-pressed={i === index}
                 >
-                  <span
-                    className="absolute inset-y-0 left-0 transition-all duration-300"
-                    style={{
-                      width: i === index ? "100%" : "0%",
-                      background:
-                        "linear-gradient(90deg, #00E5FF, #7B61FF 50%, #FF4FD8)",
-                    }}
-                  />
+                  <span className="h-1.5 w-full rounded-full bg-white/30 transition-colors group-hover:bg-white/60 group-aria-pressed:bg-primary" />
                 </button>
               ))}
             </div>
-
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={prev}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-surface/40 text-textSecondary backdrop-blur-sm transition-all hover:border-white/[0.18] hover:text-textPrimary"
+                className="icon-control"
                 aria-label="Previous testimonial"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                >
                   <path d="M15 18l-6-6 6-6" />
                 </svg>
               </button>
               <button
                 type="button"
                 onClick={next}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-surface/40 text-textSecondary backdrop-blur-sm transition-all hover:border-white/[0.18] hover:text-textPrimary"
+                className="icon-control"
                 aria-label="Next testimonial"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                >
                   <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>

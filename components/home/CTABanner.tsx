@@ -2,19 +2,13 @@
 
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Button } from "@/components/ui/Button";
-import PrismaticBeams from "@/components/3d/PrismaticBeams";
 import { motion } from "framer-motion";
 
-export function CTABanner() {
+export function CTABanner({ showPricing = false }: { showPricing?: boolean }) {
   return (
-    <section className="relative overflow-hidden">
+    <section className="page-aura relative overflow-hidden">
       <div className="hairline" />
-      {/* Beams accent */}
-      <div className="absolute inset-0">
-        <PrismaticBeams parallax={false} />
-      </div>
-
-      <SectionWrapper className="relative z-10 !py-32 text-center">
+      <SectionWrapper className="relative z-10 !py-20 text-center">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -26,20 +20,22 @@ export function CTABanner() {
             <span className="mr-1.5">●</span> Let&apos;s build
           </span>
           <h2 className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-tight text-textPrimary">
-            Ready to ship something{" "}
-            <span className="aurora-text">that actually converts?</span>
+            Ready to <span className="aurora-text">get started?</span>
           </h2>
-          <p className="max-w-xl text-[16px] leading-relaxed text-textSecondary">
-            Book a free 30-minute call. No deck, no pitch — just a conversation
-            about what you&apos;re trying to build and whether we&apos;re a
-            match.
+          <p className="max-w-xl text-base leading-relaxed text-textSecondary">
+            Tell us what you’re planning. We’ll schedule a free 30-minute call
+            to discuss your goals, timeline, and budget.
           </p>
           <div className="mt-3 flex flex-wrap justify-center gap-3.5">
-            <Button variant="aurora" href="/contact" size="lg">
-              Book a discovery call →
+            <Button variant="aurora" href="/contact?request=call" size="lg">
+              Request a call →
             </Button>
-            <Button variant="secondary" href="/portfolio" size="lg">
-              See our work first
+            <Button
+              variant="secondary"
+              href={showPricing ? "/pricing" : "/portfolio"}
+              size="lg"
+            >
+              {showPricing ? "Compare packages" : "See our work first"}
             </Button>
           </div>
           <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-textTertiary">

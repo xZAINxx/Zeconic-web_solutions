@@ -1,20 +1,15 @@
-"use client";
-
 import { PageHero } from "@/components/ui/PageHero";
 
 export default function AboutHero() {
   return (
     <PageHero
-      eyebrow="About us"
-      accentDot="accent"
-      variant="aurora"
+      eyebrow="About"
       title={
         <>
-          Built by builders.{" "}
-          <span className="aurora-text">For businesses that ship.</span>
+          Meet <span className="aurora-text">Zeconic Web Solutions.</span>
         </>
       }
-      blurb="The web and AI division of Zeconic LLC — a US-based studio that helps small businesses compete online with custom websites and intelligent tools."
+      blurb="We’re the web and AI team at Zeconic LLC. We work with small businesses across the US."
     />
   );
 }

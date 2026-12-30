@@ -29,7 +29,7 @@ export default function ServiceBlock({
         aria-hidden
       />
 
-      <SectionWrapper className="relative !py-24 md:!py-32">
+      <SectionWrapper className="relative !py-14 md:!py-20">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: header */}
           <motion.div
@@ -77,7 +77,7 @@ export default function ServiceBlock({
             </div>
 
             <div className="mt-8">
-              <Button variant="aurora" href="/contact" size="md">
+              <Button variant="aurora" href={`/contact?service=${service.projectType}`} size="md">
                 Start this service →
               </Button>
             </div>
@@ -107,12 +107,12 @@ export default function ServiceBlock({
                       background: `linear-gradient(90deg, transparent, ${service.accentColor}, transparent)`,
                     }}
                   />
-                  <h4
+                  <h3
                     className="font-display text-[15px] font-semibold"
                     style={{ color: service.accentColor }}
                   >
                     {f.title}
-                  </h4>
+                  </h3>
                   <p className="mt-2 text-[13.5px] leading-relaxed text-textSecondary">
                     {f.description}
                   </p>

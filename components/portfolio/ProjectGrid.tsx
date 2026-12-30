@@ -15,9 +15,11 @@ export default function ProjectGrid() {
           </h2>
         </div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
-          ))}
+          {projects
+            .filter((project) => !project.isPlaceholder)
+            .map((project, i) => (
+              <ProjectCard key={project.id} project={project} index={i} />
+            ))}
         </div>
       </SectionWrapper>
     </section>

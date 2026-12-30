@@ -1,20 +1,15 @@
-"use client";
-
 import { PageHero } from "@/components/ui/PageHero";
 
 export default function PortfolioHero() {
   return (
     <PageHero
-      eyebrow="Selected work"
-      accentDot="magenta"
-      variant="aurora"
+      eyebrow="Portfolio"
       title={
         <>
-          Real sites for{" "}
-          <span className="aurora-text">real businesses.</span>
+          Selected <span className="aurora-text">client work.</span>
         </>
       }
-      blurb="Every project is custom-built — no templates, no shortcuts. Here's a slice of what we've shipped lately."
+      blurb="Explore the websites we’ve built for service businesses, contractors, and brands."
     />
   );
 }

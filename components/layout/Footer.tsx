@@ -31,9 +31,9 @@ export function Footer() {
         aria-hidden
       />
       <div className="relative mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 md:gap-8">
           {/* Brand */}
-          <div className="md:col-span-5">
+          <div className="lg:col-span-5">
             <Link href="/" className="inline-block max-w-[min(100%,280px)]">
               <Image
                 src="/zeconic-logo.png"
@@ -55,7 +55,7 @@ export function Footer() {
           </div>
 
           {/* Navigate */}
-          <div className="md:col-span-3">
+          <div className="lg:col-span-2">
             <p className="eyebrow text-textTertiary">Navigate</p>
             <ul className="mt-4 flex flex-col gap-2.5">
               {navLinks.map(({ href, label }) => (
@@ -72,7 +72,7 @@ export function Footer() {
           </div>
 
           {/* Services */}
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <p className="eyebrow text-textTertiary">Services</p>
             <ul className="mt-4 flex flex-col gap-2.5">
               {services.map(({ href, label }) => (
@@ -89,7 +89,7 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="md:col-span-2">
+          <div className="lg:col-span-3">
             <p className="eyebrow text-textTertiary">Contact</p>
             <div className="mt-4 flex flex-col gap-2.5 text-sm text-textSecondary">
               <a
@@ -115,7 +115,7 @@ export function Footer() {
             Solutions
           </p>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-textTertiary">
-            Built with React · Next.js · Three.js
+            Built with React · Next.js
           </p>
         </div>
       </div>

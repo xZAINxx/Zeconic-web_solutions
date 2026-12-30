@@ -1,20 +1,15 @@
-"use client";
-
 import { PageHero } from "@/components/ui/PageHero";
 
 export default function PricingHero() {
   return (
     <PageHero
       eyebrow="Pricing"
-      accentDot="primary"
-      variant="aurora"
       title={
         <>
-          Simple pricing.{" "}
-          <span className="aurora-text">Honest scope.</span>
+          Find the right <span className="aurora-text">project plan.</span>
         </>
       }
-      blurb="Every project is custom-quoted based on your goals and complexity. No surprise fees. No locked-in contracts. No deck."
+      blurb="Compare what’s included in each website package. We’ll confirm the scope and price after a free discovery call."
     />
   );
 }

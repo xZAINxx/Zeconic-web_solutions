@@ -1,53 +1,48 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { SectionWrapper } from "@/components/ui/SectionWrapper";
-
 const numbers = [
-  { value: "40+", label: "Websites shipped" },
-  { value: "<2wk", label: "Avg launch" },
-  { value: "100%", label: "Mobile responsive" },
-  { value: "24/7", label: "AI handles inquiries" },
+  {
+    value: "40+",
+    label: "Websites launched",
+    icon: "M3 5h18v14H3z M3 9h18 M6 7h.1 M9 7h.1",
+  },
+  {
+    value: "<2 weeks",
+    label: "Average launch time",
+    icon: "M13 2 3 14h8l-1 8 11-13h-9z",
+  },
+  {
+    value: "100%",
+    label: "US-built",
+    icon: "M5 22V3m0 1c5-5 9 5 15 0v10c-6 5-10-5-15 0",
+  },
+  {
+    value: "24/7",
+    label: "AI responses",
+    icon: "M18 4H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h2v4l5-4h5a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Z M8 11h.1 M12 11h.1 M16 11h.1",
+  },
 ];
 
 export function TrustStrip() {
   return (
-    <section className="relative overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-90 mix-blend-screen"
-        aria-hidden
-      >
-        <div
-          className="absolute -inset-x-10 -top-20 h-72 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(0,229,255,0.30) 0%, rgba(123,97,255,0.20) 40%, rgba(255,79,216,0.16) 70%, transparent 100%)",
-          }}
-        />
-      </div>
-      <div className="hairline" />
-      <SectionWrapper className="relative !py-20">
-        <div className="grid grid-cols-2 gap-y-10 md:grid-cols-4 md:gap-x-8">
-          {numbers.map((n, i) => (
-            <motion.div
-              key={n.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="flex flex-col items-start"
+    <dl className="stats-strip">
+      {numbers.map(({ value, label, icon }) => (
+        <div key={label}>
+          <dt>
+            <svg
+              aria-hidden
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.55"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
-              <div className="font-display text-4xl font-bold tracking-tight text-textPrimary md:text-5xl">
-                {n.value}
-              </div>
-              <div className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.18em] text-textTertiary">
-                {n.label}
-              </div>
-            </motion.div>
-          ))}
+              <path d={icon} />
+            </svg>
+            {label}
+          </dt>
+          <dd>{value}</dd>
         </div>
-      </SectionWrapper>
-      <div className="hairline" />
-    </section>
+      ))}
+    </dl>
   );
 }

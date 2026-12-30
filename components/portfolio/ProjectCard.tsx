@@ -1,10 +1,8 @@
 "use client";
 
-import { useMagneticTilt } from "@/hooks/useMagneticTilt";
 import type { Project } from "@/lib/projects";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 
 export default function ProjectCard({
@@ -14,36 +12,7 @@ export default function ProjectCard({
   project: Project;
   index: number;
 }) {
-  const { ref, transform, onMouseMove, onMouseLeave } = useMagneticTilt(5);
   const [imageFailed, setImageFailed] = useState(false);
-
-  if (project.isPlaceholder) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: index * 0.08 }}
-        viewport={{ once: true }}
-      >
-        <Link href="/contact">
-          <div className="group flex h-full min-h-[320px] flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-white/[0.10] bg-surface/40 p-8 text-center backdrop-blur-sm transition-all duration-300 hover:border-primary/40 hover:bg-surface/60">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-primary/40 text-2xl text-primary/60 transition-all duration-300 group-hover:border-primary group-hover:text-primary">
-              +
-            </div>
-            <h3 className="font-display text-xl font-semibold text-textSecondary transition-colors group-hover:text-textPrimary">
-              Your business?
-            </h3>
-            <p className="max-w-[240px] text-[13.5px] leading-relaxed text-textTertiary">
-              We&apos;re always taking on the next project. That could be you.
-            </p>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
-              Get in touch →
-            </span>
-          </div>
-        </Link>
-      </motion.div>
-    );
-  }
 
   const showImage = Boolean(project.screenshotPath) && !imageFailed;
 
@@ -54,18 +23,7 @@ export default function ProjectCard({
       transition={{ duration: 0.55, delay: index * 0.08 }}
       viewport={{ once: true }}
     >
-      <div
-        ref={ref}
-        onMouseMove={onMouseMove}
-        onMouseLeave={onMouseLeave}
-        style={{
-          transform,
-          transition: transform
-            ? "none"
-            : "transform 0.6s cubic-bezier(0.23, 1, 0.32, 1)",
-        }}
-        className="group relative overflow-hidden rounded-2xl border border-white/[0.06] bg-surface/60 backdrop-blur-sm transition-colors duration-300 hover:border-white/[0.14]"
-      >
+      <div className="group relative h-full overflow-hidden focus-within:border-primary rounded-2xl border border-white/[0.06] bg-surface/60 backdrop-blur-sm transition-colors duration-300 hover:border-white/[0.14]">
         {/* Aurora hover halo */}
         <div className="pointer-events-none absolute -inset-px -z-10 rounded-2xl bg-gradient-to-br from-primary/15 via-accent/10 to-magenta/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
 
@@ -80,14 +38,14 @@ export default function ProjectCard({
               {project.displayUrl}
             </div>
           </div>
-          <div className="relative aspect-[16/10] overflow-hidden bg-background">
+          <div className="relative aspect-[16/9] overflow-hidden bg-background">
             {showImage && project.screenshotPath ? (
               <Image
                 src={project.screenshotPath}
                 alt={`${project.name} screenshot`}
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                className="object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.025]"
                 onError={() => setImageFailed(true)}
               />
             ) : (
@@ -105,9 +63,10 @@ export default function ProjectCard({
             </h3>
             <a
               href={project.url}
+              aria-label={`Visit ${project.name} (opens in a new tab)`}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-primary transition-colors hover:text-textPrimary"
+              className="after:absolute after:inset-0 shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-primary transition-colors hover:text-textPrimary"
             >
               Visit ↗
             </a>

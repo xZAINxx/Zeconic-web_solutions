@@ -16,21 +16,21 @@ const steps = [
     number: "02",
     title: "Design",
     blurb:
-      "You see real mockups before any code is written. Aurora-grade typography, custom illustration, motion baked in.",
+      "We show you the layout, typography, and imagery before we start development. Your feedback shapes the design.",
     duration: "Days 2–4",
   },
   {
     number: "03",
     title: "Build",
     blurb:
-      "We engineer with React + Next.js — the stack that powers the fastest sites on the internet. You watch the staging URL update in real time.",
+      "We build the site and share a preview so you can review it on your phone and desktop.",
     duration: "Days 5–10",
   },
   {
     number: "04",
     title: "Launch",
     blurb:
-      "We deploy to Vercel, hand you the keys, and stay on standby for tweaks. Your site goes live, traffic starts flowing.",
+      "We publish your site, walk you through the handoff, and help with any final adjustments.",
     duration: "Day 12",
   },
 ];
@@ -54,15 +54,14 @@ export function Process() {
           <span className="aurora-text">about two weeks.</span>
         </h2>
         <p className="max-w-2xl text-[15px] leading-relaxed text-textSecondary">
-          A tight, opinionated process. No three-month timelines. No surprise
-          invoices.
+          Here’s a sample timeline for a small website. Larger projects take longer.
         </p>
       </div>
 
       <div ref={ref} className="relative pl-12 md:pl-16">
         <div className="absolute left-4 top-0 h-full w-px bg-white/[0.06] md:left-6" />
         <motion.div
-          className="absolute left-4 top-0 w-px origin-top bg-gradient-to-b from-primary via-accent to-magenta md:left-6"
+          className="absolute left-4 top-0 w-px motion-reduce:!h-full origin-top bg-gradient-to-b from-primary via-accent to-magenta md:left-6"
           style={{ height: lineHeight }}
         />
 
