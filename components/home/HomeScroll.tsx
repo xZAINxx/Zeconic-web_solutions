@@ -19,6 +19,7 @@ export function HomeScroll({ children }: { children: React.ReactNode }) {
             autoRaf: true,
             lerp: 0.16,
             stopInertiaOnNavigate: true,
+            anchors: true,
             prevent: (node) =>
               node.id === "mobile-nav" || node.tagName === "TEXTAREA",
           })

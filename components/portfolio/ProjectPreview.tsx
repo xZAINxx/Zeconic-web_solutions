@@ -2,42 +2,67 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import type { Project } from "@/lib/projects";
 
 export function ProjectPreview({
   src,
+  sizes,
   priority = false,
+  alt = "",
+  mobile = false,
 }: {
   src: string;
+  sizes?: string;
   priority?: boolean;
+  alt?: string;
+  mobile?: boolean;
 }) {
   const [status, setStatus] = useState<"loading" | "ready" | "failed">(
     "loading",
   );
   return (
-    <div className="relative grid aspect-video place-items-center overflow-hidden bg-surface">
+    <div className={"project-image " + (mobile ? "is-mobile" : "is-desktop")}>
       {status === "failed" ? (
-        <span className="p-6 text-center text-sm text-textSecondary">
-          Preview unavailable. Open the live site.
-        </span>
+        <span role="status">Preview unavailable. Open the live site.</span>
       ) : (
         <>
-          {status === "loading" && (
-            <span aria-hidden className="text-sm text-textSecondary">
-              Loading preview…
-            </span>
-          )}
+          {status === "loading" && <span aria-hidden>Loading preview…</span>}
           <Image
             src={src}
             priority={priority}
+            sizes={sizes}
+            quality={86}
+            unoptimized={!sizes}
             onLoad={() => setStatus("ready")}
             onError={() => setStatus("failed")}
-            alt=""
-            fill
-            sizes="(min-width:1280px) 680px, (min-width:768px) 48vw, 100vw"
-            className="object-cover object-top transition-transform duration-200 motion-safe:group-hover:scale-[1.015]"
+            alt={alt}
+            width={mobile ? 683 : 1440}
+            height={mobile ? 1477 : 900}
           />
         </>
       )}
+    </div>
+  );
+}
+
+export function ProjectPair({ project }: { project: Project }) {
+  return (
+    <div className="project-pair" data-site={project.id}>
+      <div className="pair-desktop">
+        <ProjectPreview
+          src={project.screenshotPath}
+          sizes="(max-width: 767px) 68vw, (max-width: 1396px) 42vw, 552px"
+          alt={project.name + " desktop homepage"}
+        />
+      </div>
+      <div className="pair-phone">
+        <ProjectPreview
+          src={project.mobilePath}
+          sizes="(max-width: 767px) 20vw, (max-width: 1396px) 12vw, 160px"
+          mobile
+          alt={project.name + " mobile homepage"}
+        />
+      </div>
     </div>
   );
 }

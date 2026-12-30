@@ -1,30 +1,45 @@
 # Zeconic Web Solutions
 
-Marketing website for Zeconic Web Solutions, a division of Zeconic LLC. See [audit and architecture decision](AUDIT.md), [design system](DESIGN.md) and [verification](VERIFICATION.md).
+Six public pages and a project inquiry endpoint for Zeconic Web Solutions. The [site audit](AUDIT.md) explains what changed, [DESIGN.md](DESIGN.md) specifies the interface and [VERIFICATION.md](VERIFICATION.md) records browser tests and remaining limits.
 
-## Development
+## Local development
 
-Run `npm ci` and `npm run dev`. Open [the local site](http://127.0.0.1:3001/). Stop the dev server before building because both use the same Next.js output directory. Run `npm run lint`, `npx tsc --noEmit` and `npm run build`. Preview the production build with `npm start -- -p 3001 -H 127.0.0.1`.
+Use Node.js 22 and npm. Run `npm ci` and `npm run dev`. Open [the local site](http://127.0.0.1:3001/). Stop the dev server before building because both use the same Next.js output directory.
 
-- Next.js 14 App Router serves six pages and the contact endpoint. Server components handle static content. Client components own interactive state.
-- Tailwind maps the semantic tokens in `app/globals.css`. The fonts are self-hosted Geist and Bricolage Grotesque. Lucide supplies interface icons.
-- Keep service IDs in `lib/services.ts` stable for fragment links. Project data lives in `lib/projects.ts` with images in `public/screenshots`. Use documented work. Unverified testimonials and aggregate statistics were removed.
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+npm start -- -p 3001 -H 127.0.0.1
+```
 
-## Homepage motion
+## Browser checks
 
-- `HeroNetwork` manages the 30 fps Canvas background and the rotation of the layered SVG in `Sculpture`. The pause control stops autonomous motion. Visibility, intersection and reduced motion settings suspend rendering.
-- `HomeScroll` enables Lenis for desktop wheels. Touch and keyboard scrolling stay native. Motion drives the hero parallax, horizontal project row and example build timeline. Sticky breakpoints live in `app/home-motion.css`.
-- `ProcessScene` loads the Three.js model in `components/3d/siteModel.ts` near the viewport. The Atif Solutions preview is the fallback. Reduced motion uses normal document flow.
-- Check the project row with Tab and Shift+Tab at desktop width. On touch devices all four projects should be available in the grid.
+Keep the production server running. In a second terminal, run `npm run test:site` for keyboard, accessibility, motion, route and inquiry checks in an installed Chrome browser. The suite intercepts form submissions. To repeat the checks in the other two engines, use the project copy of Playwright Core.
 
-## Contact and pricing
+```sh
+npx playwright-core install webkit firefox
+TEST_BROWSER=webkit npm run test:site
+TEST_BROWSER=firefox npm run test:site
+```
 
-Radix tabs in `components/pricing/PricingTiers.tsx` present packages, comparison and the finder. Keep the table and package definitions aligned. `lib/scope.ts` defines the allowed options, tiers and text used by the finder and server-side inquiry prefill. Only approved identifiers enter the URL. Visitor contact information and free text stay out of it.
+On macOS, if Firefox reports a missing profile folder, give this run a [temporary home](https://github.com/microsoft/playwright/issues/42768) with `CFFIXED_USER_HOME="$(mktemp -d)" TEST_BROWSER=firefox npm run test:site`. The browser checks use disposable contexts. No personal browser profile is required.
 
-Try `/contact?plan=Growth&needs=editor,analytics`, `/contact?service=ai-chatbot` or `/contact?request=call`. The inquiry is editable. A call request still needs a reply to agree on a time.
+Use `npm run --silent test:vitals > /tmp/zeconic-vitals.csv` for a separate 24-visit Chrome lab sample. Run it without other tests competing for CPU. See [verification](VERIFICATION.md) for the device and network conditions. Set `PORT` for a different local test server. Run `node scripts/share-image.mjs` against a running build to regenerate the 1200 × 630 social image after changing the hero.
 
-Use `.env.example` for variable names and keep local values in `.env.local`. Resend uses `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`. The HTML notice shows Central time. Test delivery states by intercepting `POST /api/contact` to avoid sending email. Chatbase loads only with `NEXT_PUBLIC_CHATBASE_BOT_ID`.
+## Where to work
 
-## Deployment
+- Next.js App Router renders the six pages. Static content is server rendered. The contact route reads approved query parameters on the server. Each page uses `lib/metadata.ts` to provide a canonical URL and a social preview without query parameters.
+- Tailwind maps the semantic tokens in `app/globals.css`. Bricolage Grotesque and Geist are self-hosted. Lucide supplies the controls. Shared compositions, previews and service demos have separate style sheets. Pricing, About and Contact import their own styles.
+- `components/home/HeroNetwork.tsx` coordinates the moving wire ribbon, the pointer, the pause button and the four plates of the Three.js mark in `components/3d/brandModel.ts`. A responsive first frame remains visible during loading, reduced motion and WebGL failure.
+- `HomeScroll` enables Lenis on desktop wheels. Motion binds scroll position to the hero, project track, closing crop and build sequence. Native sticky layouts and the caption timeline live in `app/home-motion.css`. `ProcessScene` loads the second Three.js model on approach. The model uses the Atif Solutions page to show an illustrative build.
+- `lib/projects.ts` pairs real desktop and mobile captures from `public/screenshots`. The portfolio and Services share the device switch and zoom dialog. Preserve alt text, real links and the image fallback when adding projects.
+- Preserve the service anchors in `lib/services.ts`. `ServiceDemo` provides a scripted conversation, interactive layout preview and sample posts. The sample conversation uses fixed answers and is independent of Chatbase.
 
-Vercel deploys pushes to main. Configure the public site URL and integration settings in the deployment environment.
+## Quote and delivery
+
+`lib/scope.ts` supplies the options for the finder and the contact prefill. Radix tabs switch between the finder, comparison and packages. Keep comparison rows and package descriptions aligned. The query string carries approved service, plan or feature identifiers. Name, contact email and visitor-entered notes stay out of the URL.
+
+Try [a Growth quote](http://127.0.0.1:3001/contact?plan=Growth&needs=editor,analytics), [a chatbot inquiry](http://127.0.0.1:3001/contact?service=ai-chatbot) or [a call request](http://127.0.0.1:3001/contact?request=call). A call request requires a follow-up to agree on a time.
+
+See `.env.example` for configuration names. Keep local values in `.env.local`. Resend needs `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`. The internal email uses Central time. Without delivery settings, the endpoint reports failure and the page offers direct email. Chatbase loads only with `NEXT_PUBLIC_CHATBASE_BOT_ID`. The site is connected to Vercel through the main branch. The redesign remains on a local branch.

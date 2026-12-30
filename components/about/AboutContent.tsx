@@ -1,68 +1,51 @@
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { ProjectPreview } from "@/components/portfolio/ProjectPreview";
+import { ProjectPair } from "@/components/portfolio/ProjectPreview";
+import { studioProject } from "@/lib/projects";
 import Link from "next/link";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 
 export default function AboutContent() {
   return (
     <>
-      <SectionWrapper className="grid gap-7 border-t border-border md:grid-cols-[2fr_3fr] md:gap-16">
-        <div>
-          <h2 className="section-title">Our roots in construction</h2>
-          <a
-            className="group mt-8 block max-w-md"
-            href="https://zeconic.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <ProjectPreview src="/screenshots/zeconic.png" />
-            <span className="mt-3 block text-sm text-primary group-hover:underline">
-              Visit zeconic.com{" "}
-              <ArrowUpRight aria-hidden className="inline" size={16} />
+      <section className="paper" id="our-site">
+        <div className="about-case">
+          <a href={studioProject.url} target="_blank" rel="noopener noreferrer">
+            <ProjectPair project={studioProject} />
+            <span className="text-link">
+              Visit zeconic.com <ArrowUpRight size={17} aria-hidden />
+              <span className="sr-only">Opens in a new tab</span>
             </span>
           </a>
+          <div>
+            <h2 className="section-title">What a contractor needs to see</h2>
+            <p>
+              A contractor with a bid due wants to know what a finished takeoff
+              looks like. On our own consulting site, they can inspect a
+              drawing, check the quantities and open a sample before sending us
+              plans.
+            </p>
+            <p>
+              We start each website with the same question. What does a customer
+              need to see before they call?
+            </p>
+          </div>
         </div>
-        <div className="max-w-xl space-y-5 text-lg leading-relaxed text-textSecondary">
+      </section>
+      <SectionWrapper className="about-practice">
+        <h2 className="section-title">Working with Zeconic</h2>
+        <div>
           <p>
-            Our own business, Zeconic Project Solutions, helps contractors with
-            quantity takeoffs, shop drawings and scheduling. On our website, a
-            contractor with plans in hand needs a short path from finding the
-            right service to requesting a quote.
+            Bring a recent project, your current website or a list of questions
+            customers ask. Together we’ll plan the pages and decide where a
+            chatbot could help.
           </p>
           <p>
-            We start client projects with the same question. What does your
-            customer need to do next? For a salon, it might be booking a visit.
-            For an HVAC contractor, it might be checking the service area before
-            calling.
+            You review layouts before we write code. Then we send a working link
+            so you can try the site on your phone and computer. We build with
+            React and Next.js and can include an editor for your team.
           </p>
-          <Link
-            href="/portfolio"
-            className="inline-flex min-h-11 items-center text-base font-medium text-primary hover:underline"
-          >
-            Explore the portfolio{" "}
-            <ArrowRight aria-hidden className="ml-2" size={17} />
-          </Link>
-        </div>
-      </SectionWrapper>
-      <SectionWrapper className="grid gap-7 border-t border-border md:grid-cols-[2fr_3fr] md:gap-16">
-        <h2 className="section-title">Your first meeting</h2>
-        <div className="max-w-xl space-y-5 text-lg leading-relaxed text-textSecondary">
-          <p>
-            Bring your current website, a few examples of your work or a list of
-            questions customers ask you. We’ll use those to plan the pages and
-            decide whether a chatbot would be useful.
-          </p>
-          <p>
-            We share layouts before coding, then send a working preview for you
-            to try on your phone and computer. We build with React and Next.js
-            and can add an editor if you want to update the site yourself.
-          </p>
-          <Link
-            className="inline-flex min-h-11 items-center text-base font-medium text-primary hover:underline"
-            href="/pricing"
-          >
-            Compare website packages{" "}
-            <ArrowRight aria-hidden className="ml-2" size={17} />
+          <Link href="/portfolio" className="text-link">
+            Explore the portfolio <ArrowRight size={17} aria-hidden />
           </Link>
         </div>
       </SectionWrapper>

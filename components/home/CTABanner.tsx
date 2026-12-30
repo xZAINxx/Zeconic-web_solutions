@@ -1,28 +1,55 @@
-import { ArrowRight } from "lucide-react";
-import { SectionWrapper } from "@/components/ui/SectionWrapper";
+"use client";
+
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Button } from "@/components/ui/Button";
 
 export function CTABanner({ showPricing = true }: { showPricing?: boolean }) {
+  const section = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: section,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "9%"]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [25, 8]);
   return (
-    <SectionWrapper className="flex flex-wrap items-center justify-between gap-8 border-t border-border">
-      <div>
-        <h2 className="section-title">Talk through your project</h2>
-        <p className="mt-4 max-w-lg leading-relaxed text-textSecondary">
-          Tell us what you need. We’ll discuss scope, timing and budget on a
-          free 30-minute call.
-        </p>
-      </div>
-      <div className="flex flex-wrap gap-3 max-sm:[&>a]:px-3 max-[375px]:[&>a]:w-full">
-        <Button href="/contact?request=call">
-          Request a call <ArrowRight aria-hidden size={18} />
-        </Button>
-        <Button
-          variant="secondary"
-          href={showPricing ? "/pricing" : "/portfolio"}
+    <section ref={section} className="closing-call">
+      <div className="closing-layout">
+        <div>
+          <h2>Talk through your project.</h2>
+          <p>
+            Bring an idea, a rough brief or a site you want to change. We’ll
+            spend 30 minutes on a free call to map out the next step.
+          </p>
+          <div className="closing-actions">
+            <Button href="/contact?request=call" size="lg">
+              Request a call <ArrowUpRight aria-hidden size={18} />
+            </Button>
+            <Button
+              variant="secondary"
+              href={showPricing ? "/pricing" : "/portfolio"}
+              size="lg"
+            >
+              {showPricing ? "Compare packages" : "See our work"}
+            </Button>
+          </div>
+        </div>
+        <motion.div
+          aria-hidden
+          className="closing-art motion-reduce:!transform-none"
+          style={{ y, rotate }}
         >
-          {showPricing ? "Compare packages" : "See our work"}
-        </Button>
+          <Image
+            src="/zeconic-detail.webp"
+            alt=""
+            width={1400}
+            height={1400}
+            unoptimized
+          />
+        </motion.div>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }

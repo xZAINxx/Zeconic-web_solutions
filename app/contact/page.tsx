@@ -1,13 +1,14 @@
 import { getScope } from "@/lib/scope";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactHero from "@/components/contact/ContactHero";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import "./contact.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "Contact | Zeconic Web Solutions" },
-  description:
-    "Get in touch with Zeconic Web Solutions. Book a free discovery call or send us a message about your project.",
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact",
+  "Get in touch with Zeconic Web Solutions. Request a free discovery call or send us a message about your project.",
+);
 
 type Query = Record<string, string | string[] | undefined>;
 
@@ -38,13 +39,14 @@ export default function ContactPage({ searchParams }: { searchParams: Query }) {
       ? "I’d like to schedule a discovery call. "
       : "";
   return (
-    <>
-      <ContactHero />
+    <div className="contact-layout page-intro">
+      <ContactHero call={request === "call" && !selection} />
       <ContactForm
         key={message + initialType}
+        hasPackage={!!selection}
         initialType={selection ? "website" : initialType}
         initialMessage={message}
       />
-    </>
+    </div>
   );
 }

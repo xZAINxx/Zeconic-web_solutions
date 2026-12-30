@@ -1,0 +1,142 @@
+html {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+  .preview-screen,
+  .demo-change,
+  .plan-result {
+    animation: resolve 0.23s var(--ease-out);
+  }
+}
+@keyframes resolve {
+  from {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+}
+.portfolio-menu h1,
+.content-title {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 575;
+  font-size: clamp(46px, 5.75vw, 85px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.paper .button-primary {
+  background: #11151d;
+  color: white;
+  box-shadow: var(--lift-dark);
+  border-color: #282f3a;
+}
+.paper .button-primary:not(:disabled):hover {
+  background: #263349;
+}
+/* The closing crop is rendered from the opened plates of the hero model. */
+.closing-call {
+  position: relative;
+  background: #101521;
+  border-top: 1px solid #252e41;
+  overflow: hidden;
+  isolation: isolate;
+}
+.closing-layout {
+  width: var(--measure);
+  margin: auto;
+  position: relative;
+  padding-block: clamp(88px, 9vw, 146px);
+}
+.closing-layout h2 {
+  font-weight: 565;
+  line-height: 0.995;
+  letter-spacing: -0.05em;
+  font-size: clamp(54px, 6.2vw, 94px);
+  max-width: 12ch;
+  text-wrap: initial;
+}
+.closing-layout p {
+  max-width: 488px;
+  color: rgb(var(--ink-muted));
+  margin-block: 24px 34px;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.6;
+  letter-spacing: -0.014em;
+  text-wrap: pretty;
+}
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.closing-art {
+  position: absolute;
+  z-index: -1;
+  top: 49%;
+  translate: 0 -45%;
+  width: 85%;
+  right: -29%;
+  pointer-events: none;
+}
+.closing-art img {
+  width: 100%;
+}
+.site-footer .text-link {
+  font-size: 14px;
+}
+.site-footer .text-link:hover svg {
+  transform: translateY(-2px);
+}
+@media (max-width: 1000px) {
+  .closing-layout p {
+    max-width: 50%;
+  }
+  .closing-art {
+    width: 94%;
+    right: -39%;
+  }
+  .closing-actions .studio-button {
+    font-size: 15px;
+    min-height: 50px;
+    padding: 12px 19px;
+  }
+}
+@media (max-width: 767px) {
+  .closing-layout {
+    padding-block: 56px clamp(218px, 52vw, 338px);
+  }
+  .closing-layout h2 {
+    font-size: clamp(42px, 10.8vw, 66px);
+  }
+  .closing-layout p {
+    max-width: 460px;
+    font-size: 16px;
+    margin-block: 18px 24px;
+  }
+  .closing-art {
+    top: auto;
+    bottom: 0;
+    translate: 0 59%;
+    width: min(156%, 830px);
+    right: -37%;
+  }
+  .closing-actions {
+    gap: 9px;
+  }
+  .closing-actions .studio-button {
+    font-size: 14px;
+    padding: 12px 14px;
+    gap: 7px;
+    min-height: 48px;
+  }
+}
+@media (max-width: 375px) {
+  .closing-actions .studio-button {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .closing-actions svg {
+    display: none;
+  }
+}

@@ -1,0 +1,126 @@
+/* Drawings and written examples share the same construction story. */
+.about-opening,
+.about-case,
+.about-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr);
+  gap: 6%;
+  align-items: center;
+  width: var(--measure);
+  margin: auto;
+  padding-block: clamp(68px, 8vw, 128px);
+}
+.about-opening {
+  padding: clamp(134px, 15svh, 186px) 0 72px;
+  min-height: min(89svh, 920px);
+}
+.about-opening h1 {
+  font-size: clamp(58px, 6.4vw, 91px);
+  max-width: 12ch;
+  text-wrap: initial;
+  letter-spacing: -0.046em;
+}
+.about-opening p,
+.about-case p,
+.about-practice p {
+  font-size: clamp(17px, 1.38vw, 20px);
+  color: rgb(var(--ink-muted));
+  line-height: 1.62;
+  letter-spacing: -0.012em;
+  margin-block: 24px;
+  max-width: 50ch;
+  text-wrap: pretty;
+}
+.about-opening .text-link {
+  color: rgb(var(--accent));
+}
+.structure {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  overflow: visible;
+}
+.structure svg:not(.lucide) {
+  width: 100%;
+  height: auto;
+  max-height: 66svh;
+  overflow: visible;
+}
+.structure .glazing {
+  transition: opacity 240ms var(--ease-out);
+}
+.structure[data-frame="true"] .glazing {
+  opacity: 0;
+}
+.structure .studio-button {
+  margin-top: 6px;
+}
+.about-case {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 7%;
+}
+.about-case .project-pair::before {
+  background: radial-gradient(var(--line) 0.75px, transparent 1px) 0 0/15px 15px;
+  transform: none;
+}
+.about-case .text-link {
+  margin-top: 10px;
+}
+.about-case h2,
+.about-practice h2 {
+  font-weight: 560;
+  letter-spacing: -0.045em;
+}
+.about-practice {
+  align-items: baseline;
+}
+.about-practice p:first-child {
+  margin-top: 0;
+}
+.about-practice .text-link {
+  color: rgb(var(--accent));
+}
+@media (max-width: 880px) {
+  .about-case,
+  .about-practice,
+  .about-opening {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .about-case > a {
+    order: 1;
+  }
+  .structure {
+    max-width: 560px;
+    align-self: center;
+    width: 100%;
+  }
+  .about-opening {
+    padding-top: 120px;
+  }
+  .about-opening h1 {
+    max-width: 14ch;
+  }
+}
+@media (max-width: 520px) {
+  .about-opening {
+    padding: 110px 0 48px;
+    gap: 12px;
+  }
+  .about-opening h1 {
+    font-size: 12.9vw;
+    max-width: 12ch;
+  }
+  .about-opening p,
+  .about-case p,
+  .about-practice p {
+    margin: 16px 0;
+  }
+}
+@media (scripting: none) {
+  .structure button {
+    display: none;
+  }
+}

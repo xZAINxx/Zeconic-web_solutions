@@ -87,10 +87,10 @@ export function ProcessScene({ progress }: { progress: MotionValue<number> }) {
       <Image
         ref={preview}
         onError={() => setFailed(true)}
-        width={1120}
-        height={621}
+        width={1440}
+        height={900}
         sizes="(max-width: 899px) 90vw, 550px"
-        src="/screenshots/atifsolutions.png"
+        src="/screenshots/atifsolutions.webp"
         alt=""
         className={failed ? "hidden" : ""}
       />

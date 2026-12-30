@@ -13,7 +13,7 @@ export function SectionWrapper({
   return (
     <Component
       className={[
-        "mx-auto w-[min(1184px,100%_-_2_*_var(--gutter))] py-14 md:py-20",
+        "mx-auto w-[min(1240px,100%_-_2_*_var(--gutter))] py-14 md:py-20",
         className,
       ]
         .filter(Boolean)

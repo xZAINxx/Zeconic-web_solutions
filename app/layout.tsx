@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteOrigin } from "@/lib/metadata";
 import { Chatbase } from "@/components/chat/Chatbase";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -6,30 +7,13 @@ import PageTransition from "@/components/ui/PageTransition";
 import { display, geist } from "@/lib/fonts";
 import "./globals.css";
 import "./home-motion.css";
+import "./studio.css";
+import "./project-previews.css";
+import "./services.css";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Zeconic Web Solutions",
-    template: "%s | Zeconic Web Solutions",
-  },
-  description:
-    "Custom websites and AI chatbots for small businesses across the US. Built with React and Next.js.",
-  metadataBase: new URL("https://websolutions.zeconic.com"),
-  openGraph: {
-    title: "Zeconic Web Solutions",
-    description:
-      "Custom websites and AI chatbots for small businesses across the US.",
-    url: "https://websolutions.zeconic.com",
-    siteName: "Zeconic Web Solutions",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Zeconic Web Solutions",
-    description:
-      "Custom websites and AI chatbots for small businesses across the US.",
-  },
+  title: "Zeconic Web Solutions",
+  metadataBase: new URL(siteOrigin),
   robots: {
     index: true,
     follow: true,

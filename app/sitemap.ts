@@ -1,9 +1,15 @@
+import { siteOrigin } from "@/lib/metadata";
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://websolutions.zeconic.com";
+  const base = siteOrigin;
   return [
-    { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    {
+      url: base,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1,
+    },
     {
       url: `${base}/services`,
       lastModified: new Date(),

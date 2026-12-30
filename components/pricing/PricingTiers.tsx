@@ -1,11 +1,20 @@
 "use client";
 
-import { Check, ArrowRight } from "lucide-react";
+import {
+  Check,
+  ArrowRight,
+  ArrowUpRight,
+  Layers,
+  ChartColumn,
+  PencilLine,
+  MessagesSquare,
+  KeyRound,
+  RotateCcw,
+} from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { options, getScope } from "@/lib/scope";
 import * as Tabs from "@radix-ui/react-tabs";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 
 const tiers = [
@@ -14,7 +23,7 @@ const tiers = [
     description:
       "Introduce one service or campaign and collect inquiries on a single page.",
     includes: [
-      "Single-page or landing page",
+      "One page for a service or campaign",
       "Mobile-first responsive design",
       "Contact form integration",
       "Basic SEO setup",
@@ -29,7 +38,7 @@ const tiers = [
     includes: [
       "Multi-page site (up to 6 pages)",
       "Custom design system",
-      "SEO optimization",
+      "Search-friendly page structure",
       "Performance tuning",
       "Analytics integration",
       "Content editor (optional)",
@@ -169,52 +178,80 @@ function Finder({
   const query = new URLSearchParams({ plan: plan.name });
   if (selected.length)
     query.set("needs", selected.map((option) => option.id).join(","));
+  const icons = [Layers, PencilLine, ChartColumn, MessagesSquare, KeyRound];
   return (
-    <div className="grid gap-9 border-y border-border py-9 md:grid-cols-[3fr_2fr]">
+    <div className="scope-finder">
       <fieldset>
-        <legend className="mb-4 text-xl font-semibold">
-          What does your website need?
-        </legend>
-        <p className="mb-3 max-w-md text-textSecondary">
-          Start with one page and a contact form. Select any extras you need.
-        </p>
-        {options.map((option) => (
-          <label
-            key={option.id}
-            className="flex min-h-12 cursor-pointer items-center gap-3 py-2"
-          >
-            <input
-              type="checkbox"
-              className="h-5 w-5 shrink-0 accent-primary"
-              checked={needs.includes(option.id)}
-              onChange={(e) =>
-                onChange(
-                  e.target.checked
-                    ? [...needs, option.id]
-                    : needs.filter((id) => id !== option.id),
-                )
-              }
-            />
-            {option.label}
-          </label>
-        ))}
+        <legend>What does your site need?</legend>
+        <p>One page and a contact form are included to start.</p>
+        {options.map((option, i) => {
+          const Icon = icons[i];
+          return (
+            <label key={option.id}>
+              <Icon aria-hidden size={19} />
+              <span>{option.label}</span>
+              <input
+                type="checkbox"
+                checked={needs.includes(option.id)}
+                onChange={(e) =>
+                  onChange(
+                    e.target.checked
+                      ? [...needs, option.id]
+                      : needs.filter((id) => id !== option.id),
+                  )
+                }
+              />
+            </label>
+          );
+        })}
       </fieldset>
-      <div className="self-start border-l-2 border-primary pl-6">
+      <div className="scope-result paper">
+        <div className="scope-label">
+          <p>Suggested package</p>
+          <button
+            type="button"
+            disabled={!needs.length}
+            onClick={() => onChange([])}
+          >
+            <RotateCcw size={15} aria-hidden />
+            Reset
+          </button>
+        </div>
         <div aria-live="polite" aria-atomic="true">
-          <p className="text-sm text-textSecondary">Suggested package</p>
-          <h3 className="mt-2 text-4xl font-semibold tracking-tight">
-            {plan.name}
-          </h3>
-          <p className="my-4 max-w-md leading-relaxed text-textSecondary">
-            {tier === 2
-              ? "A chatbot or customer accounts need the custom features in Pro."
-              : tier === 1
-                ? "Growth covers up to six pages, analytics and an optional editor."
-                : "Starter covers a single page with an inquiry form."}
-          </p>
+          <div className="plan-result" key={tier}>
+            <svg
+              viewBox="0 0 134 118"
+              aria-hidden
+              fill="none"
+              stroke="#172e4b"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            >
+              {[0, 1, 2].slice(0, tier + 1).map((i) => (
+                <g
+                  key={i}
+                  transform={"translate(0 " + (22 * (1 - i) + 22) + ")"}
+                >
+                  <path d="M4 29 67 3 130 29V38L67 67 4 38Z" fill="#b0c4df" />
+                  <path d="M4 29 67 3 130 29 67 57Z" fill="#e3edfa" />
+                  <path d="M4 29 67 57V67L4 38Z" fill="#45678f" />
+                  <path d="m27 29 40-17 40 17-40 18Z" />
+                  <path d="M69 20 50 28l17 7 19-8M50 33l17 7 19-8" />
+                </g>
+              ))}
+            </svg>
+            <h3>{plan.name}</h3>
+            <p>
+              {tier === 2
+                ? "Pro covers a custom site with a chatbot, customer accounts or both."
+                : tier === 1
+                  ? "Growth covers up to six pages, analytics and an optional editor."
+                  : "Starter covers a single page with an inquiry form."}
+            </p>
+          </div>
         </div>
         <Button href={"/contact?" + query.toString()}>
-          Get {plan.name} quote <ArrowRight size={17} aria-hidden />
+          Get {plan.name} quote <ArrowUpRight size={17} aria-hidden />
         </Button>
       </div>
     </div>
@@ -223,55 +260,51 @@ function Finder({
 
 export default function PricingTiers() {
   const [needs, setNeeds] = useState<string[]>([]);
-  const [view, setView] = useState("packages");
+  const [view, setView] = useState("finder");
+  const reduce = useReducedMotion();
   return (
-    <SectionWrapper className="!py-12 md:!py-16">
+    <section className="pricing-tool" aria-label="Website packages">
       <Tabs.Root value={view} onValueChange={setView}>
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-5">
-          <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-            Website packages
-          </h2>
-          <Tabs.List
-            aria-label="Pricing view"
-            className="flex rounded-md border border-border p-1"
-          >
-            {[
-              ["packages", "Packages"],
-              ["compare", "Compare"],
-              ["finder", "Help me choose"],
-            ].map(([id, label]) => (
-              <Tabs.Trigger
-                key={id}
-                value={id}
-                className="relative min-h-11 rounded px-2 py-2.5 text-xs min-[375px]:text-sm sm:px-4 text-textSecondary hover:text-white data-[state=active]:text-white"
-              >
-                {view === id && (
-                  <motion.span
-                    layoutId="plan-view"
-                    className="nav-selection"
-                    transition={{ duration: 0.2, ease: [0.2, 0.75, 0.25, 1] }}
-                  />
-                )}
-                <span className="relative">{label}</span>
-              </Tabs.Trigger>
-            ))}
-          </Tabs.List>
-        </div>
-        <Tabs.Content value="packages" className="border-b border-border">
-          {tiers.map((tier) => (
-            <PackageRow key={tier.name} tier={tier} />
+        <h2 className="sr-only">Website packages</h2>
+        <Tabs.List className="pricing-views" aria-label="Pricing view">
+          {[
+            ["finder", "Help me choose"],
+            ["compare", "Compare"],
+            ["packages", "Packages"],
+          ].map(([id, label]) => (
+            <Tabs.Trigger key={id} value={id}>
+              {view === id && (
+                <motion.span
+                  layoutId={reduce ? undefined : "plan-view"}
+                  className="nav-selection"
+                  transition={{ duration: 0.2, ease: [0.2, 0.75, 0.25, 1] }}
+                />
+              )}
+              <span className="relative">{label}</span>
+            </Tabs.Trigger>
           ))}
+        </Tabs.List>
+        <Tabs.Content value="finder">
+          <Finder needs={needs} onChange={setNeeds} />
         </Tabs.Content>
         <Tabs.Content value="compare">
           <Comparison />
         </Tabs.Content>
-        <Tabs.Content value="finder">
-          <Finder needs={needs} onChange={setNeeds} />
+        <Tabs.Content value="packages">
+          {tiers.map((tier) => (
+            <PackageRow key={tier.name} tier={tier} />
+          ))}
         </Tabs.Content>
       </Tabs.Root>
-      <p className="mt-7 text-sm text-textSecondary">
-        Monthly retainers available for hosting, updates, and chatbot tuning.
+      <noscript>
+        {tiers.map((tier) => (
+          <PackageRow key={tier.name} tier={tier} />
+        ))}
+      </noscript>
+      <p className="price-support">
+        Hosting, site updates and chatbot tuning are available on a monthly
+        retainer.
       </p>
-    </SectionWrapper>
+    </section>
   );
 }

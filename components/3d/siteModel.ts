@@ -90,7 +90,7 @@ function code(ctx: CanvasRenderingContext2D) {
     "  <Services />",
     "</main>",
   ].forEach((line, i) => {
-    ctx.fillStyle = i === 0 || i === 4 ? "#b999ff" : "#80ddff";
+    ctx.fillStyle = i === 0 || i === 4 ? "#afd3ff" : "#f3f6fa";
     ctx.fillText(line, 40, 55 + i * 44);
   });
 }
@@ -114,7 +114,7 @@ export function createSiteModel(
   scene.add(assembly);
   const key = new THREE.DirectionalLight(0xd3e9ff, 3);
   key.position.set(-4, 6, 5);
-  const rim = new THREE.DirectionalLight(0x8560ff, 4);
+  const rim = new THREE.DirectionalLight(0x8daef7, 4);
   rim.position.set(5, -2, 1);
   scene.add(key, rim, new THREE.AmbientLight(0x99caff, 1.3));
 
@@ -145,7 +145,14 @@ export function createSiteModel(
   const frame = panel(texture(1200, 760, projectBase), 4.8, 3.04, 0.15);
   const wire = panel(texture(1160, 644, blueprint), 4.64, 2.576, 0.04);
   const site = panel(
-    texture(1392, 773, (ctx) => ctx.drawImage(screenshot, 0, 0, 1392, 773)),
+    texture(1392, 773, (ctx) => {
+      // Responsive images expose density-corrected dimensions. Draw the full
+      // source and let the canvas clip its bottom edge at every pixel density.
+      const width = ctx.canvas.width;
+      const height =
+        (width * screenshot.naturalHeight) / screenshot.naturalWidth;
+      ctx.drawImage(screenshot, 0, 0, width, height);
+    }),
     4.64,
     2.576,
     0.035,
@@ -162,7 +169,7 @@ export function createSiteModel(
     const launch = ease(0.67, 0.96, progress);
     const exploded = build - launch;
     const angle = -0.42 + 0.62 * design + 0.36 * build - 0.56 * launch;
-    const radius = 8.05 + 0.85 * exploded - 0.85 * launch;
+    const radius = 7.25 + 1.5 * exploded - 0.63 * launch;
     camera.position.set(
       Math.sin(angle) * radius,
       1.9 + exploded - 1.9 * launch,

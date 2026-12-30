@@ -1,10 +1,26 @@
-import { PageHero } from "@/components/ui/PageHero";
+import { Mail, Phone } from "lucide-react";
 
-export default function ContactHero() {
+export default function ContactHero({ call = false }: { call?: boolean }) {
   return (
-    <PageHero
-      title="Tell us about your project"
-      blurb="Share what your business does and what you want customers to be able to do. We’ll reply within one business day."
-    />
+    <div className="contact-intro">
+      <h1 className="content-title">
+        {call ? "Request a call." : "Start a project."}
+      </h1>
+      <p>
+        {call
+          ? "Suggest a good time for a free 30-minute call. We’ll email you to confirm the time."
+          : "Tell us about your business and what your customers need to do online. We’ll reply by email to arrange a free 30-minute call."}
+      </p>
+      <div>
+        <a href="mailto:info@zeconic.com">
+          <Mail size={19} aria-hidden />
+          info@zeconic.com
+        </a>
+        <a href="tel:+13475258073">
+          <Phone size={18} aria-hidden />
+          +1 (347) 525-8073
+        </a>
+      </div>
+    </div>
   );
 }

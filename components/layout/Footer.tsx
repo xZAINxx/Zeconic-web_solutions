@@ -1,3 +1,4 @@
+import { ArrowUp } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { CopyrightYear } from "@/components/layout/CopyrightYear";
@@ -18,8 +19,8 @@ const services = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-bgDeep">
-      <div className="relative mx-auto w-[min(1184px,100%_-_2_*_var(--gutter))] py-16 md:py-20">
+    <footer className="site-footer relative overflow-hidden border-t border-border bg-bgDeep">
+      <div className="relative mx-auto w-[min(1240px,100%_-_2_*_var(--gutter))] pt-14 pb-8 md:pt-20">
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-12 md:gap-8">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-5">
@@ -33,14 +34,11 @@ export function Footer() {
                 className="h-10 w-auto max-w-full object-contain object-left md:h-12"
               />
             </Link>
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-textSecondary">
-              Custom websites and AI tools for small businesses across the US.
-            </p>
           </div>
 
-          {/* Navigate */}
+          {/* Explore */}
           <div className="lg:col-span-2">
-            <p className="text-sm font-semibold">Navigate</p>
+            <p className="text-sm font-semibold">Explore</p>
             <ul className="mt-2 flex flex-col">
               {navLinks.map(({ href, label }) => (
                 <li key={href}>
@@ -93,11 +91,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border pt-8 md:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border pt-4 md:flex-row">
           <p className="text-xs text-textTertiary">
-            © <CopyrightYear /> Zeconic LLC · A division of Zeconic Project
-            Solutions
+            © <CopyrightYear /> Zeconic LLC · Zeconic Web Solutions
           </p>
+          <a href="#main" className="text-link">
+            Back to top
+            <ArrowUp size={16} aria-hidden />
+          </a>
         </div>
       </div>
     </footer>

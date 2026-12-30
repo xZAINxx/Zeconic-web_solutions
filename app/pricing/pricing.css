@@ -1,0 +1,311 @@
+.plan-comparison {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background: rgb(var(--surface));
+}
+.plan-comparison table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: clamp(12px, 1.5vw, 15px);
+  text-align: left;
+  color: rgb(var(--ink-muted));
+}
+.plan-comparison :is(td, th) {
+  padding: 14px clamp(5px, 1.6vw, 22px);
+  border-bottom: 1px solid var(--border-hairline);
+  overflow-wrap: anywhere;
+}
+.plan-comparison th {
+  color: rgb(var(--ink));
+  font-weight: 550;
+}
+.plan-comparison thead {
+  background: rgb(var(--surface-elevated));
+}
+
+.plan-comparison tbody tr:hover {
+  background: var(--tint);
+}
+
+@media (min-width: 768px) {
+  .plan-comparison th:first-child {
+    width: 22%;
+  }
+}
+.pricing-intro,
+.pricing-tool {
+  width: min(1120px, 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+.pricing-intro {
+  padding-top: clamp(136px, 16vh, 180px);
+}
+.pricing-intro p {
+  font-size: clamp(17px, 1.38vw, 20px);
+  letter-spacing: -0.015em;
+  max-width: 58ch;
+  margin-top: 18px;
+  line-height: 1.55;
+  color: rgb(var(--ink-muted));
+}
+.pricing-tool {
+  margin-top: 36px;
+  padding-bottom: 72px;
+}
+.pricing-views {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px;
+  gap: 3px;
+  border: 1px solid #ffffff30;
+  background: #11141b;
+  border-radius: 99px;
+  box-shadow: var(--lift-dark);
+  margin-bottom: 30px;
+}
+.pricing-views button {
+  position: relative;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 44px;
+  border-radius: 999px;
+  color: rgb(var(--ink-muted));
+  padding: 10px 21px;
+}
+.pricing-views button[data-state="active"] {
+  color: white;
+}
+.pricing-views button:hover {
+  background: #ffffff0d;
+}
+.pricing-tool [role="tabpanel"] {
+  border-radius: 12px;
+}
+.scope-finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+  gap: 9%;
+  align-items: stretch;
+}
+.scope-finder fieldset {
+  min-width: 0;
+}
+.scope-finder legend {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 570;
+  letter-spacing: -0.035em;
+  font-size: clamp(25px, 2.55vw, 38px);
+  line-height: 1.14;
+}
+.scope-finder fieldset p {
+  margin: 12px 0 24px;
+  color: rgb(var(--ink-muted));
+  letter-spacing: -0.01em;
+}
+.scope-finder label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 1px;
+  line-height: 1.35;
+  min-height: 56px;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 16px;
+  letter-spacing: -0.012em;
+  cursor: pointer;
+}
+.scope-finder label:first-of-type {
+  border-top: 1px solid var(--border-hairline);
+}
+.scope-finder label svg {
+  color: rgb(var(--ink-quiet));
+}
+.scope-finder input {
+  margin-left: auto;
+  accent-color: rgb(var(--accent));
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+.scope-finder label:has(:checked),
+.scope-finder label:has(:checked) svg {
+  color: rgb(var(--accent));
+}
+.scope-finder label:hover {
+  background: #ffffff09;
+}
+.scope-result {
+  --paper: #e3edf9;
+  position: relative;
+  border-radius: var(--radius-panel);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  padding: 22px clamp(24px, 3vw, 42px) 36px;
+  gap: 22px;
+}
+.scope-label {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #344761;
+  gap: 8px;
+}
+.scope-label button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 540;
+  min-height: 44px;
+}
+.scope-label button:disabled {
+  color: #596677;
+  cursor: default;
+}
+.scope-label button:not(:disabled):hover {
+  text-decoration: underline;
+}
+.plan-result {
+  position: relative;
+}
+.plan-result svg {
+  width: 24%;
+  max-width: 114px;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 65px);
+}
+.plan-result h3 {
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  font-size: clamp(46px, 4.7vw, 72px);
+  line-height: 1.1;
+}
+.plan-result p {
+  font-size: 17px;
+  letter-spacing: -0.015em;
+  line-height: 1.6;
+  color: #2b405b;
+  max-width: 385px;
+  margin-top: 22px;
+  min-height: 3.2em;
+}
+.scope-result .studio-button {
+  min-height: 50px;
+}
+.price-support {
+  margin-top: 26px;
+  font-size: 15px;
+  color: rgb(var(--ink-quiet));
+}
+@media (max-width: 959px) {
+  .scope-finder {
+    gap: 5%;
+  }
+  .scope-finder label {
+    font-size: 15px;
+  }
+  .plan-result p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .pricing-intro {
+    padding-top: 112px;
+  }
+  .pricing-tool {
+    margin-top: 24px;
+    padding-bottom: 48px;
+  }
+  .scope-finder {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .scope-finder fieldset p {
+    margin-bottom: 17px;
+    font-size: 15px;
+  }
+  .scope-finder label {
+    min-height: 52px;
+    gap: 10px;
+  }
+  .scope-result {
+    padding: 12px 22px 24px;
+    gap: 18px;
+  }
+  .plan-result svg {
+    bottom: calc(100% - 48px);
+    max-width: 70px;
+  }
+  .plan-result p {
+    margin-top: 12px;
+  }
+  .pricing-views {
+    gap: 0;
+    margin-bottom: 28px;
+  }
+  .pricing-views button {
+    font-size: 14px;
+    padding: 9px clamp(10px, 3.3vw, 17px);
+  }
+}
+@media (max-width: 374px) {
+  .pricing-views button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .scope-label {
+    font-size: 13px;
+  }
+  .scope-finder label svg {
+    display: none;
+  }
+  .plan-result svg {
+    width: 22%;
+  }
+}
+@media (scripting: none) {
+  .pricing-tool [role="tabpanel"] {
+    display: none;
+  }
+}
+/* Native inputs keep their form and keyboard behavior. */
+@media not (forced-colors: active) {
+  .scope-finder input {
+    appearance: none;
+    cursor: pointer;
+    position: relative;
+    width: 42px;
+    height: 24px;
+    border-radius: 32px;
+    background: #383f4b;
+    box-shadow: inset 0 2px 3px #0005;
+    border: 1px solid #7e899b;
+  }
+  .scope-finder input::after {
+    position: absolute;
+    content: "";
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f3f5fa;
+    box-shadow: 0 1px 3px #0003;
+    transition: transform 180ms var(--ease-out);
+  }
+  .scope-finder input:checked {
+    background: rgb(var(--accent));
+    border-color: #bfdbff;
+  }
+  .scope-finder input:checked::after {
+    transform: translateX(18px);
+    background: #13233c;
+  }
+}

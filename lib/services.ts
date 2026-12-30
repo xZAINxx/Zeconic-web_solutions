@@ -18,7 +18,7 @@ export const services: Service[] = [
 
     title: "Web development",
     tagline:
-      "Show your services, publish your work and give customers a way to request a quote.",
+      "Show recent projects and let customers request a quote from any device.",
     description:
       "We design and build business websites, landing pages and web applications with React and Next.js.",
     features: [
@@ -49,7 +49,6 @@ export const services: Service[] = [
       "Salons & spas",
       "Restaurants & food businesses",
       "Real estate agents",
-      "Any local service business",
     ],
     process: [
       "Discovery & planning",
@@ -64,8 +63,7 @@ export const services: Service[] = [
     projectType: "ai-chatbot",
 
     title: "AI chatbots",
-    tagline:
-      "Answer recurring questions and book appointments through your website.",
+    tagline: "Answer common questions and help visitors book a time to talk.",
     description:
       "We use your service descriptions, pricing and policies to build a chatbot. You review its answers before it goes live.",
     features: [
@@ -108,7 +106,7 @@ export const services: Service[] = [
 
     title: "Social media setup",
     tagline:
-      "Launch your business profiles with matching photos, bios and a first set of posts.",
+      "Open your profiles with a matching bio, photography and a first set of posts.",
     description:
       "We set up profiles for a new business or update existing pages to match a new name, website or visual identity.",
     features: [

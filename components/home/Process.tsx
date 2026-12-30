@@ -3,37 +3,43 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { ProcessScene } from "./ProcessScene";
+import { useScrollToPosition } from "./HomeScroll";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 
 const steps = [
   {
     title: "Discovery",
+    heading: "Map the first visit.",
     blurb:
-      "On a free 30-minute call, we identify who visits your site and what they need to do there.",
+      "We sketch the route a visitor takes from the homepage to an inquiry. For a software studio, that means making past work as easy to find as the contact form.",
     duration: "Day 1",
   },
   {
     title: "Design",
+    heading: "See the layout.",
     blurb:
-      "You review the page layout, type and images. We revise the design before we start coding.",
+      "Review the page on a phone and a desktop. This is where we choose the type, arrange the work samples and settle on the call to action.",
     duration: "Days 2–4",
   },
   {
     title: "Build",
+    heading: "Try the real site.",
     blurb:
-      "We build the site and share a preview so you can review it on your phone and desktop.",
+      "We turn the layout into React and Next.js pages. You get a working link to check the menu, open projects and test a sample inquiry.",
     duration: "Days 5–10",
   },
   {
     title: "Launch",
+    heading: "Go live.",
     blurb:
-      "We publish your site, walk you through the handoff, and help with any final adjustments.",
+      "We connect the domain, test the live forms and walk you through the site. If you chose an editor, you’ll learn to update your own text and images.",
     duration: "Days 11–12",
   },
 ];
 
 export function Process() {
   const ref = useRef<HTMLDivElement>(null);
+  const seek = useScrollToPosition();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
@@ -55,19 +61,31 @@ export function Process() {
     return scrollYProgress.on("change", sync);
   }, [scrollYProgress]);
 
+  function moveTo(index: number) {
+    const element = ref.current!;
+    seek(
+      window.scrollY +
+        element.getBoundingClientRect().top +
+        ((element.offsetHeight - window.innerHeight) * index) /
+          (steps.length - 1),
+    );
+  }
+
   return (
-    <SectionWrapper className="!pb-12" aria-labelledby="process-title">
-      <h2 id="process-title" className="section-title">
-        From wireframe to launch
-      </h2>
-      <p className="mt-4 max-w-2xl text-textSecondary">
-        Follow a sample 12-day build using the Atif Solutions website. Larger
-        projects take longer.
-      </p>
+    <SectionWrapper className="process-section" aria-labelledby="process-title">
+      <div className="process-title">
+        <h2 id="process-title" className="section-title">
+          From sketch to launch
+        </h2>
+        <p>
+          See a sample 12-day build using the Atif Solutions website. We set the
+          actual timeline with you once we know the scope.
+        </p>
+      </div>
       <div className="process-story" ref={ref}>
-        <div className="process-visual" aria-hidden>
+        <div className="process-visual">
           <ProcessScene progress={scrollYProgress} />
-          <div className="process-meter">
+          <div className="process-meter" aria-hidden>
             <span>
               Day <motion.span>{dayLabel}</motion.span> / 12
             </span>
@@ -79,6 +97,29 @@ export function Process() {
             </div>
             <span className="text-textPrimary">{steps[active].title}</span>
           </div>
+          <div
+            className="process-selector"
+            role="group"
+            aria-label="Jump to a project stage"
+          >
+            {steps.map((step, i) => (
+              <button
+                key={step.title}
+                type="button"
+                onClick={() => moveTo(i)}
+                aria-pressed={active === i}
+              >
+                {active === i && (
+                  <motion.span
+                    layoutId="process-view"
+                    className="nav-selection"
+                    transition={{ duration: 0.22, ease: [0.2, 0.75, 0.25, 1] }}
+                  />
+                )}
+                <span className="relative">{step.title}</span>
+              </button>
+            ))}
+          </div>
         </div>
         <ol className="process-steps">
           {steps.map((step, i) => (
@@ -88,13 +129,11 @@ export function Process() {
               data-current={active === i}
             >
               <div>
-                <p className="text-sm text-textSecondary">{step.duration}</p>
-                <h3 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-                  {step.title}
-                </h3>
-                <p className="mt-4 max-w-md leading-relaxed text-textSecondary md:text-lg">
-                  {step.blurb}
+                <p className="step-time">
+                  {step.duration} <span aria-hidden>·</span> {step.title}
                 </p>
+                <h3>{step.heading}</h3>
+                <p className="step-description">{step.blurb}</p>
               </div>
             </li>
           ))}

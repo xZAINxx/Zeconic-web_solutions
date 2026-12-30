@@ -1,38 +1,82 @@
-import { ArrowRight } from "lucide-react";
+"use client";
+import {
+  ArrowUpRight,
+  PanelsTopLeft,
+  MessagesSquare,
+  GalleryHorizontalEnd,
+} from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import { useState } from "react";
 import { services } from "@/lib/services";
-import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { ServiceDrawing } from "@/components/services/ServiceDrawing";
+import { ServiceDemo } from "@/components/services/ServiceDemo";
+
+const icons = [PanelsTopLeft, MessagesSquare, GalleryHorizontalEnd];
 
 export function ServicesPreview() {
+  const [active, setActive] = useState(1);
+  const reduce = useReducedMotion();
   return (
-    <section className="paper" aria-labelledby="service-title">
-      <SectionWrapper as="div">
-        <h2 id="service-title" className="section-title mb-10">
-          What we build
-        </h2>
-        {services.map((service) => (
-          <Link
-            key={service.id}
-            href={"/services#" + service.id}
-            className="service-link group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 border-t border-border py-7 md:grid-cols-[1fr_2fr_3fr_auto]"
-          >
-            <ServiceDrawing type={service.projectType} />
-            <h3 className="col-start-1 text-[clamp(1.55rem,2.55vw,2.4rem)] font-semibold leading-tight tracking-tight group-hover:underline group-hover:underline-offset-4 md:col-start-2">
-              {service.title}
-            </h3>
-            <p className="col-start-1 max-w-md leading-relaxed text-textSecondary md:col-start-3 lg:text-lg">
-              {service.tagline}
-            </p>
-            <span
-              aria-hidden
-              className="col-start-2 row-start-1 text-3xl transition-transform motion-safe:group-hover:translate-x-1 md:col-start-4"
-            >
-              <ArrowRight aria-hidden size={25} />
-            </span>
-          </Link>
-        ))}
-      </SectionWrapper>
+    <section className="paper service-sampler" aria-labelledby="service-title">
+      <div className="sampler-layout">
+        <div>
+          <h2 id="service-title" className="section-title">
+            What we build
+          </h2>
+          <div className="service-choices">
+            {services.map((service, i) => {
+              const Icon = icons[i];
+              return (
+                <div
+                  className="service-choice"
+                  key={service.id}
+                  data-active={active === i}
+                >
+                  <h3>
+                    <button
+                      type="button"
+                      aria-pressed={active === i}
+                      aria-controls="service-demo"
+                      onClick={() => setActive(i)}
+                    >
+                      <Icon size={24} aria-hidden />
+                      {service.title}
+                    </button>
+                  </h3>
+                  <Link
+                    aria-label={"Explore " + service.title}
+                    title={"Explore " + service.title}
+                    href={"/services#" + service.id}
+                  >
+                    <ArrowUpRight size={22} aria-hidden />
+                  </Link>
+                  <p>{service.tagline}</p>
+                  {active === i && (
+                    <motion.span
+                      layoutId={reduce ? undefined : "demo-cursor"}
+                      className="choice-rule"
+                      transition={{
+                        duration: 0.235,
+                        ease: [0.2, 0.75, 0.25, 1],
+                      }}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div
+          id="service-demo"
+          className="service-live"
+          role="region"
+          aria-label={services[active].title + " example"}
+        >
+          <div key={active} className="demo-change">
+            <ServiceDemo type={services[active].projectType} />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

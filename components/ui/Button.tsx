@@ -11,8 +11,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "min-h-11 px-5 py-3 text-sm",
-  lg: "min-h-[52px] px-6 py-3.5 text-[15px]",
+  md: "button-md",
+  lg: "button-lg",
 };
 
 export type ButtonAsLinkProps = {

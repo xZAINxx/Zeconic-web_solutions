@@ -1,59 +1,71 @@
-# Redesign verification
+# Zeconic Web Solutions verification
 
-30 December 2026 · Local Next.js production build · Chrome on macOS
+30 December 2026 · Local production build on macOS · Node 22.19.0
 
-## Findings
+## Release checks
 
-- Production build, ESLint, TypeScript with no emit and Git whitespace checks passed. Six public routes and the fallback page rendered. The deliberately missing route returned HTTP 404.
-- Compared full-page captures of the homepage, Services, Portfolio, About, Pricing and Contact at 1366 × 870 and 390 × 844. Captured pinned regions at several scroll positions because a whole-page still cannot represent a sticky sequence. The review bundle includes stationary homepage views and a separate set of motion frames.
-- With reduced motion, checked 320, 390, 640, 768, 820, 1024 and 1440 CSS px for horizontal overflow and clipped text. No document overflow or clipped labels detected. Touch tests used phone emulation.
-- Removed promotional statistics, unverified quotes, popularity claims, mock browser chrome, ornamental numbering and decorative glow. A final search of app, component and mail sources found no banned sales terms or gradient text. The hero network uses a transparency mask for reading contrast. The project timeline uses a masked drafting grid.
-- Checked the original live links in [AUDIT.md](AUDIT.md). All six main pages and all five project destinations responded. The review neither submitted a public form nor modified production.
+The six public pages and the missing-page response passed the local checks. The redesign is on a local branch. The public domain still serves its existing site.
 
-## Accessibility and interactions
-
-Chrome and axe-core reported no violations in the final tested WCAG A/AA and best-practice checks at desktop and phone sizes. The original contrast findings were absent. This work included keyboard checks and visual review. It does not certify conformance in every browser or assistive technology.
-
-| Check | Result |
+| Check | Observed result |
 |---|---|
-| Skip link, mobile navigation | Focus reaches main. Escape restores toggle focus. Outside click and navigation close the menu. |
-| Motion | Pointer, pause, play and offscreen suspension worked. Switching reduced motion on removed the wheel engine, sticky sequence, parallax and active loop. |
-| Project gallery | Scroll and arrow controls moved both ways. Keyboard focus brought clipped projects into view. Resizing to phone width cleared the horizontal translation. |
-| Process | Desktop and touch emulation reached Discovery, Design, Build and Launch in both directions. With WebGL disabled the actual project image remained visible. |
-| Services | All three fragment links reached the requested section below the header. Each quote opened the corresponding project type. |
-| Pricing | Arrow keys switched Radix tabs. All seven comparison rows rendered. Empty scope suggested Starter, editor suggested Growth, adding chat suggested Pro. Selections survived switching tabs. The quote retained the approved choices. Unknown identifiers were ignored. |
-| Contact | Required fields, invalid input, disabled submit, simulated delivery failure, retained draft, retry, success and reset passed. Malformed requests returned 400. Verified escaping, line breaks, recipient link, text fallback and the phone rendering of the email. |
-| Fallbacks | Without JavaScript the phone navigation and contact email remained accessible. A failed project image left a usable live-site link. |
-| Corrections after review | Replaced a tab ID containing spaces, fixed a project link whose accessible name omitted its domain, and corrected the FAQ toggle’s visual overflow. Reran affected checks. |
+| Build | ESLint, TypeScript with no emit, the Next.js production build and Git whitespace checks passed. |
+| Page coverage | Home, Services, Portfolio, About, Pricing and Contact returned 200. A missing URL returned 404. Each page has one main heading. The six canonical URLs and social previews point at their public paths without query data. |
+| Visual review | Inspected all sections at 1366 × 870 and 390 × 844. Reviewed the pinned sections at multiple positions and the homepage in normal flow with reduced motion. Checked the opening views, gallery and build scene again in WebKit and Firefox. |
+| Responsive sizing | A Chrome sweep covered 348 combinations of route, width, input and motion preference. The 15 touch widths and 14 desktop widths ranged from 320 to 1920 CSS px. No page overflow or clipped text was reported. Checked the build texture at 1×, 1.5×, 2× and 3× after fixing a crop on high-density displays. |
+| Content and visual exclusions | Removed unverified metrics, quotes and popularity claims. Reviewed the rendered pages and searched application, component and mail sources for the banned terms and gradient lettering. The remaining masks protect reading contrast or limit the drawing grid. Project images reproduce the sites as captured. |
+| Link integrity | The [original audit](AUDIT.md) checked all six destinations on the public site and five live project sites. Local checks covered the service fragments, inquiry links, project index, menu and footer. |
+
+## Browser and accessibility checks
+
+The same [browser suite](tests/site.mjs) passed in Chrome 159, Playwright WebKit 27.2 and Firefox 162.0.1. Each engine ran the six routes and 404 at two widths with reduced motion. The 42 route scans reported zero violations under the configured axe-core 4.14.1 WCAG A/AA and best-practice rules. Additional Chrome scans covered normal motion and interactive states. The narrow Firefox profile used a touch-enabled viewport. Phone views are emulated. This work does not certify all WCAG criteria or replace testing with assistive technology and physical phones.
+
+| Journey | What was exercised |
+|---|---|
+| Keyboard | Skip to main, mobile menu, outside dismissal, Escape, tab order, gallery focus, Radix arrow keys and modal focus return. WebKit on macOS used Option-Tab for links. Explicitly focusing the opener fixed WebKit returning focus to the wrong element after a click. |
+| Motion | Pointer response, pause and resume, scrolling in both directions, direct project selection, swipe, stage shortcuts and switching reduced motion on while the page was open. Checked that the wheel engine, pinning and parallax stop. Turning off WebGL left the stills available. |
+| Services and work | Checked all three in-page links and service prefills. Switched desktop and phone captures, zoomed, panned and restored fit at 320, 390, 768, 1366 and 1920 CSS px. Scrolling inside the dialog left the page in place. Checked a failed image, the scripted chat, sample posts and the About drawing. |
+| Pricing | Checked an empty selection, the editor and the chatbot options. Recommendations advanced from Starter through Growth to Pro. Selections survived switching views. The comparison contained seven rows. Checked package links, FAQ controls and unrecognized prefill values. |
+| Inquiry | Checked required fields, invalid entries, transfer of the project scope, service changes, disabled submission, simulated failure, draft preservation, retry, confirmation and reset. Malformed requests returned 400. Inspected the escaped HTML and plain-text notification using example data. |
+| Fallbacks | Without JavaScript, phone navigation and direct email remained available. During WebGL loading or unavailability, the first frame remained visible. A failed project capture still had an external destination. |
 
 ### Contrast
 
-Ratios below use opaque sRGB token pairs and [WCAG relative luminance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Browser scans also checked rendered content.
+Compared the rendered content and the opaque sRGB pairs below. The [WCAG text target](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) is 4.5 to 1 for normal text and 3 to 1 for large text. [Essential control boundaries](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) need 3 to 1. The pale form outline originally measured 2.83 to 1 and was darkened.
 
-| Pair | Contrast |
-|---|---:|
-| Ink on canvas | 18.14:1 |
-| Body on canvas | 12.72:1 |
-| Quiet text on fields | 8.28:1 |
-| Body on elevated surface | 9.44:1 |
-| Active label on selection | 12.08:1 |
-| Dark label on primary button | 11.43:1 |
-| Field border on field | 4.60:1 |
-| Error text on field | 9.63:1 |
-| Service text on pale surface | 8.98:1 |
+| Element | Foreground / background | Ratio |
+|---|---|---:|
+| Heading on canvas | #f5f7fa / #07090e | 18.56:1 |
+| Body on canvas | #c6ccd7 / #07090e | 12.35:1 |
+| Caption on raised surface | #a8b1c1 / #181c25 | 7.89:1 |
+| Active selector | #aecfff / #263349 | 7.97:1 |
+| Primary action | #ffffff / #2c5ed2 | 5.77:1 |
+| Primary action on hover | #ffffff / #3364db | 5.27:1 |
+| Header contact action | #101319 / #f5f7fa | 17.33:1 |
+| Body on paper | #3a4352 / #f4f6f9 | 9.22:1 |
+| Placeholder | #5c6674 / #ffffff | 5.82:1 |
+| Error message | #8b211b / #fee9e8 | 7.74:1 |
+| Selected service | #122f5f / #d7e6fc | 10.40:1 |
+| Input outline against paper | #788498 / #f4f6f9 | 3.49:1 |
+| Control outline on raised surface | #737d8f / #181c25 | 4.11:1 |
 
 ## Core Web Vitals
 
-Used the web-vitals library in fresh Chrome page contexts against the local production server. Six routes per viewport with three homepage runs each, 16 visits total. Interactions included pausing the animation, opening the menu, switching pricing views, typing and keyboard focus. The ranges cover the sampled visits.
+The [measurement script](tests/vitals.mjs) loads web-vitals in a fresh Chrome context for each visit. Each of the three profiles checked six routes, including two extra homepage visits, for 24 visits in total. The script opens the phone menu and exercises controls such as pause, switching the project layout, selecting a package and typing in the form. It never submits an inquiry.
 
-| Local measurement | Desktop | Emulated phone |
-|---|---:|---:|
-| Largest Contentful Paint | 28–244 ms | 24–72 ms |
-| Interaction to Next Paint | 16–40 ms | 40–48 ms |
-| Cumulative Layout Shift | 0 | 0 |
+The desktop profile is 1366 × 870. Both phone profiles use 390 × 844. The constrained phone uses 2× pixel density, disabled browser cache, 4× CPU slowdown, 150 ms latency, 1.6 Mbps downstream and 750 kbps upstream. These measurements use the local production build, software WebGL support and short scripted interactions.
 
-The samples were below the [Web Vitals good thresholds](https://web.dev/articles/vitals) of 2.5 seconds LCP, 200 ms INP and 0.1 CLS. Localhost, an unthrottled computer and short scripted interactions favor fast results. Production field status requires 75th-percentile measurements from actual visitors by device class. These figures cannot establish it.
+| Observed range | Desktop | Emulated phone | Constrained phone |
+|---|---:|---:|---:|
+| Largest Contentful Paint (LCP) | 28–80 ms | 32–44 ms | 772–1,676 ms |
+| Interaction to Next Paint (INP) | 32–48 ms | 32–40 ms | 32–48 ms |
+| Cumulative Layout Shift (CLS) | 0 | 0 | 0–0.011418 |
 
-## Release boundaries
+The constrained homepage LCP samples were 1,676, 1,668 and 1,676 ms. Pricing had the highest observed CLS. The largest INP in any profile was 48 ms.
 
-This build is local. Resend success and failure were simulated. Chatbase and live email delivery require production configuration. No mail was delivered and no deployment, push or DNS change was made.
+The [Web Vitals good thresholds](https://web.dev/articles/vitals) are 2.5 seconds for LCP, 200 ms for INP and 0.1 for CLS. These ranges describe individual lab visits. Field status requires real traffic and 75th-percentile measurements by device class. The local run cannot establish that status.
+
+## Handoff
+
+See [README.md](README.md) for repeatable commands. The review folder includes desktop and phone walkthroughs, section captures, browser logs, individual lab measurements and simulated inquiry states. Both silent videos were decoded end to end. The 12-day build shown on the homepage illustrates a sample project. Actual delivery dates are agreed after scoping.
+
+No email was sent. Successful delivery and delivery failure used test responses. Production Resend, the optional Chatbase widget, physical iOS devices and live field metrics remain unverified. No push, deployment or DNS change was made.

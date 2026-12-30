@@ -36,3 +36,17 @@ I checked all six [sitemap](https://websolutions.zeconic.com/sitemap.xml) destin
 ## Acceptance
 
 Verify all six pages and a missing URL, normal and reduced motion, forward and reverse scrubbing, keyboard focus and resize, comparison and recommendation state, service links and form recovery. Inspect desktop and phone captures and measure local LCP, INP and CLS. Separate lab results from field data. Record evidence in [VERIFICATION.md](VERIFICATION.md).
+
+## Second visual review
+
+The first local pass made basic actions usable but left too many surfaces at the same visual level. Five pages opened with the same text split. The small flat rectangles for primary and secondary actions read like inputs. The stacked Z showed little variation in material as it moved. The website gallery displayed multiple competing thumbnails but barely explained each job. The process animation had no direct navigation.
+
+Keep the useful quote, inquiry, timeline and accessibility work. Replace the flat control system, hero rendering, repeated page introductions and portfolio reading order. Add a useful sample of every service, visibly separate the active project, and let people step through the process or scroll past it. Leave browser and touch gestures available.
+
+## Final implementation decisions
+
+- The reference review changed the first plan for the hero. A single local Three.js dependency now serves both the beveled Z and the build story. The first paint uses a responsive still rendered from the same geometry. A separate Canvas layer draws the ribbon and nodes. The original CDN scripts and duplicate globe are gone. The process scene loads near its section. See [the design specification](DESIGN.md).
+- The opening leads to work, then to services visitors can try. On desktop, vertical scrolling moves through four projects sideways. Narrow screens get a native swipe area. The portfolio index also includes Zeconic’s own construction site. Each case shows separate phone and desktop layouts, an explanation of the page and a link to the actual site.
+- We replaced the five old PNGs with ten current WebP captures. Their combined source size went from 6,493,164 to 667,160 bytes. A small preview loads separately from the full-size viewer. The first contact with the site, including its shared link image, uses the same typography and artwork.
+- The service and package forms now carry their context into the inquiry. Changing from a website to another type removes only untouched package copy. A typed message survives a change, timeout or unsuccessful delivery. The confirmation describes a follow-up by email.
+- An alternate layout without animation, compact touch controls, a phone menu and a working fallback for inaccessible project images address device and input differences. Tests uncovered a collapsed mobile Services preview, a horizontal overflow in the project rail and an incorrect high-density image crop in the 3D scene. All three were fixed and rechecked.
