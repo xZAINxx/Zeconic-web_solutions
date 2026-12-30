@@ -3,6 +3,8 @@
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useState, useRef } from "react";
+import type { ContactPayload } from "@/lib/contactEmail";
+import EmailDraft from "./EmailDraft";
 
 const types = [
   ["website", "Website"],
@@ -32,12 +34,14 @@ function SuccessState({ onReset }: { onReset: () => void }) {
 }
 
 type Props = {
+  canSend: boolean;
   initialType: string;
   initialMessage: string;
   hasPackage: boolean;
 };
 
 export default function ContactForm({
+  canSend,
   initialType,
   initialMessage,
   hasPackage,
@@ -47,6 +51,8 @@ export default function ContactForm({
   );
   const [reset, setReset] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string>("");
+  const [draft, setDraft] = useState<ContactPayload | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const [message, setMessage] = useState(initialMessage);
   const edited = useRef(false);
@@ -60,8 +66,6 @@ export default function ContactForm({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
-    setStatus("sending");
-    setErrorMsg("");
 
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -72,6 +76,13 @@ export default function ContactForm({
       message: String(data.get("message") ?? ""),
     };
 
+    const submitter = (e.nativeEvent as SubmitEvent).submitter;
+    if (!canSend || submitter?.getAttribute("value") === "draft") {
+      setDraft(payload);
+      return;
+    }
+    setStatus("sending");
+    setErrorMsg("");
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
@@ -116,16 +127,36 @@ export default function ContactForm({
           .
         </p>
       </noscript>
+      {draft && (
+        <EmailDraft
+          details={draft}
+          service={
+            types.find(([value]) => value === draft.projectType)?.[1] ??
+            "Project"
+          }
+          onEdit={() => {
+            setDraft(null);
+            requestAnimationFrame(() =>
+              formRef.current
+                ?.querySelector<HTMLButtonElement>(".form-actions button")
+                ?.focus(),
+            );
+          }}
+        />
+      )}
       {status === "sent" ? (
         <SuccessState
           onReset={() => {
             setReset(true);
+            edited.current = false;
             setMessage("");
             setStatus("idle");
           }}
         />
       ) : (
         <form
+          ref={formRef}
+          hidden={!!draft}
           method="post"
           onSubmit={handleSubmit}
           aria-busy={status === "sending"}
@@ -207,29 +238,35 @@ export default function ContactForm({
               <span>Minimum 5 characters</span>
               <span>{message.length.toLocaleString("en-US")} / 5,000</span>
             </div>
-            {status === "error" && errorMsg && (
-              <div role="alert">
-                {errorMsg}{" "}
-                <a className="underline" href="mailto:info@zeconic.com">
-                  Email info@zeconic.com
-                </a>
-              </div>
-            )}
             <div className="form-actions">
               <Button type="submit" size="lg" disabled={status === "sending"}>
                 {status === "sending" ? (
                   "Sending…"
                 ) : (
                   <>
-                    Send message <ArrowUpRight aria-hidden size={18} />
+                    {canSend
+                      ? status === "error"
+                        ? "Try again"
+                        : "Send message"
+                      : "Prepare email"}{" "}
+                    <ArrowUpRight aria-hidden size={18} />
                   </>
                 )}
               </Button>
               <p>
-                After the call, we’ll send a proposal with scope, timing and
-                price.
+                {canSend
+                  ? "After the call, we’ll send a proposal with scope, timing and price."
+                  : "Review your details, then send the message from your email app."}
               </p>
             </div>
+            {status === "error" && errorMsg && (
+              <div role="alert">
+                {errorMsg}{" "}
+                <button type="submit" value="draft" className="underline">
+                  Prepare an email instead
+                </button>
+              </div>
+            )}
           </fieldset>
         </form>
       )}

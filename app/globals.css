@@ -320,6 +320,11 @@
     bottom: 24px;
     background: #111620;
   }
+  @media (min-width: 768px) {
+    body:has(#chatbase-bubble-button) .network-control {
+      right: max(88px, (100% - 1240px) / 2);
+    }
+  }
 }
 @media (hover: hover) {
   .button-primary:hover {

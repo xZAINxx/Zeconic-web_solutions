@@ -1,4 +1,5 @@
 import { Mail, Phone } from "lucide-react";
+import { ContactChat } from "@/components/chat/Chatbase";
 
 export default function ContactHero({ call = false }: { call?: boolean }) {
   return (
@@ -20,6 +21,7 @@ export default function ContactHero({ call = false }: { call?: boolean }) {
           <Phone size={18} aria-hidden />
           +1 (347) 525-8073
         </a>
+        <ContactChat />
       </div>
     </div>
   );

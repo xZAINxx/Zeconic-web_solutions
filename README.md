@@ -4,12 +4,13 @@ Six public pages and a project inquiry endpoint for Zeconic Web Solutions. The [
 
 ## Local development
 
-Use Node.js 22.19 or later in the 22.x line and npm. Run `npm ci` and `npm run dev`. Open [the local site](http://127.0.0.1:3001/). Stop the dev server before testing the production build on the same port.
+Use Node.js 24 to match Vercel. The site also runs on Node.js 22.19. Run `npm ci` and `npm run dev`. Open [the local site](http://127.0.0.1:3001/). Stop the dev server before testing the production build on the same port.
 
 ```sh
 npm run lint
 npm run typecheck
 npm run build
+npm run test:contact
 npm start -- -p 3001 -H 127.0.0.1
 ```
 
@@ -42,4 +43,18 @@ Use `npm run --silent test:vitals > /tmp/zeconic-vitals.csv` for a separate 24-v
 
 Try [a Growth quote](http://127.0.0.1:3001/contact?plan=Growth&needs=editor,analytics), [a chatbot inquiry](http://127.0.0.1:3001/contact?service=ai-chatbot) or [a call request](http://127.0.0.1:3001/contact?request=call). A call request requires a follow-up to agree on a time.
 
-See `.env.example` for configuration names. Keep local values in `.env.local`. Resend needs `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`. The internal email uses Central time. Without delivery settings, the endpoint reports failure and the page offers direct email. Chatbase loads only with `NEXT_PUBLIC_CHATBASE_BOT_ID`. The site is connected to Vercel through the main branch. The redesign remains on a local branch.
+See `.env.example` for configuration names. Keep local values in `.env.local`. Add the following settings to Production in the Vercel project `zeconic-web-solutions` before the release.
+
+- Set `RESEND_API_KEY` as a sensitive server variable. Use [sending access](https://resend.com/docs/dashboard/api-keys/permissions) for the verified sender domain. Never put it in a public variable, the repository, or a shell argument.
+- `CONTACT_TO_EMAIL` receives inquiries. `CONTACT_FROM_EMAIL` must use a verified sender. The visitor's email is the reply address. Email timestamps use Central time.
+- `NEXT_PUBLIC_CHATBASE_BOT_ID` selects the live Zenix widget at build time. The scripted Services demo is separate. On Contact the real chat launcher sits with email and phone so it doesn't obscure the form.
+
+Without all three delivery settings the form prepares an editable email locally. Visitors can open their mail app or copy the complete message into webmail. Long messages use copy and paste to avoid mail link truncation. A delivery error preserves the form for retry or drafting. Only a provider receipt triggers the sent view.
+
+## Release checks
+
+The production branch is `main`. Changes to Vercel settings apply to [new deployments](https://vercel.com/docs/environment-variables). Run `npm run test:contact` after a production build to exercise the API and the real Resend SDK against a temporary local HTTP receiver. The simulated rejection and missing receipt intentionally print two short failure messages.
+
+After pushing, `npm run test:live -- --wait` waits up to five minutes for the redesigned homepage, then checks the six public pages, metadata, invalid form handling, quote prefill, delivery mode, Chatbase composer and keyboard navigation. Chrome is required. To check a local build with the widget enabled, use `PORT=3001 npm run test:live -- --local`.
+
+For end-to-end confirmation, submit one identified test on [Contact](https://websolutions.zeconic.com/contact), confirm receipt in the configured inbox and inspect the reply address. Open Zenix, ask a service question and verify the answer. Automated checks never send real mail or chat messages.

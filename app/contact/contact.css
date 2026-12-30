@@ -32,7 +32,7 @@
   align-items: flex-start;
   gap: 4px;
 }
-.contact-intro a {
+.contact-intro :is(a, button) {
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -40,8 +40,25 @@
   font-size: 18px;
   letter-spacing: -0.02em;
 }
-.contact-intro a:hover {
+.contact-intro :is(a, button):hover {
   color: rgb(var(--accent));
+}
+/* Reserve space while Chatbase loads. If the embed is blocked, the email
+   and phone links stay usable and there is no dead chat control. */
+#contact-chat {
+  visibility: hidden;
+}
+body:has(#chatbase-bubble-button) #contact-chat {
+  visibility: visible;
+}
+body:has(#contact-chat) #chatbase-bubble-button[aria-expanded="false"],
+body:has(#contact-chat) #chatbase-message-bubbles {
+  display: none !important;
+}
+@media (scripting: none) {
+  #contact-chat {
+    display: none;
+  }
 }
 .contact-intro svg {
   color: rgb(var(--ink-quiet));
@@ -177,6 +194,34 @@
 .message-sent {
   padding-block: 34px;
 }
+.email-draft h2 {
+  font-size: clamp(32px, 3.5vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin: 12px 0 16px;
+}
+.email-draft p {
+  color: rgb(var(--ink-muted));
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.email-draft p[role="status"] {
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+.email-draft button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(var(--accent));
+  min-height: 44px;
+  font-weight: 550;
+  font-size: 15px;
+}
+.email-draft button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 @media (max-width: 1150px) {
   .contact-layout {
     gap: 5%;
@@ -215,7 +260,7 @@
     flex-flow: row wrap;
     gap: 0 22px;
   }
-  .contact-intro a {
+  .contact-intro :is(a, button) {
     font-size: 15px;
     gap: 8px;
   }

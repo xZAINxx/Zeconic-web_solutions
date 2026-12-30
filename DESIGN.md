@@ -61,6 +61,7 @@ Use `--ease-out: cubic-bezier(0.2, 0.75, 0.25, 1)`. Hover and press movement sta
 - **Portfolio** uses a project index tied to the visible work. Preserve the device selection across opening and closing the viewer. Keep the live destination accessible on image failure.
 - **About** shows the relationship between an actual takeoff example and the sites Zeconic builds. A facade control exposes the structure. The drawing responds to scroll.
 - **Pricing and inquiry** use one rule set. Multiple pages, analytics or an editor suggest Growth. A chatbot or sign-in suggests Pro. Otherwise show Starter. Provide a keyboard-controlled comparison table and package descriptions. Transfer only approved choices to Contact. Retain edited notes on service changes and delivery errors. A call request needs confirmation by email. No quote or calendar slot is promised by the interface.
+- **Delivery and chat** reserve the confirmation view for a provider receipt. Offer a clearly labeled email draft when direct delivery is unavailable. Keep Zenix beside the direct contact links on the inquiry page. Elsewhere leave room for its floating launcher beside the motion control.
 
 ## References applied
 

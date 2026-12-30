@@ -1,4 +1,5 @@
 import { getScope } from "@/lib/scope";
+import { contactDelivery } from "@/lib/contactDelivery";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactHero from "@/components/contact/ContactHero";
 import { pageMetadata } from "@/lib/metadata";
@@ -47,6 +48,7 @@ export default async function ContactPage({
       <ContactHero call={request === "call" && !selection} />
       <ContactForm
         key={message + initialType}
+        canSend={Boolean(contactDelivery())}
         hasPackage={!!selection}
         initialType={selection ? "website" : initialType}
         initialMessage={message}

@@ -44,6 +44,10 @@ async function pageFor(
   page.on("pageerror", (err) => exceptions.push(err.message));
   // All valid submissions are intercepted. Individual scenarios replace the response.
   await page.route("**/api/contact", (route) => route.abort());
+  // Keep third-party launcher content out of the first-party accessibility scan.
+  await page.route("https://www.chatbase.co/embed.min.js", (route) =>
+    route.abort(),
+  );
   return page;
 }
 async function open(page, path = "") {
@@ -235,19 +239,46 @@ async function inquiry() {
     await get("#contact-email").fill("test@example.com");
     assert.equal(await get("form").evaluate((f) => f.checkValidity()), false);
     await get("#contact-name").fill("Example");
-    const submit = get("form button[type=submit]");
+    const submit = get("form .form-actions button[type=submit]");
+    const configured = (await submit.innerText()).includes("Send message");
     await submit.click();
-    await get("fieldset[disabled]").first().waitFor();
-    await get("form [role=alert]").waitFor();
+    if (configured) {
+      await get("fieldset[disabled]").first().waitFor();
+      await get("form [role=alert]").waitFor();
+      assert.equal(await get("#contact-message").inputValue(), draft);
+      await get('form button[value="draft"]').click();
+    }
+    const draftLink = get(".email-draft a");
+    await draftLink.waitFor();
+    const mail = new URL(await draftLink.getAttribute("href"));
+    assert.equal(mail.protocol, "mailto:");
+    assert.equal(mail.pathname, "info@zeconic.com");
+    assert(mail.searchParams.get("body").includes(draft.trim()));
+    assert(mail.searchParams.get("body").includes("test@example.com"));
+    assert.equal(await get(".message-sent").count(), 0);
+    await audit(page, "email draft");
+    await page.getByRole("button", { name: "Edit details" }).click();
     assert.equal(await get("#contact-message").inputValue(), draft);
-    await submit.click();
-    await get("main [role=status]").waitFor();
-    assert.equal(requests, 2);
-    assert.deepEqual(submissions[0], submissions[1]);
-    assert.equal(submissions[0].message, draft);
-    await get("main [role=status] button").click();
-    assert.equal(await get("#contact-name").inputValue(), "");
-    assert.equal(await get("[name=projectType]:checked").count(), 0);
+    assert.equal(await get("#contact-name").inputValue(), "Example");
+    if (configured) {
+      await submit.click();
+      await get(".message-sent").waitFor();
+      assert.equal(requests, 2);
+      assert.deepEqual(submissions[0], submissions[1]);
+      assert.equal(submissions[0].message, draft);
+      await get(".message-sent button").click();
+      assert.equal(await get("#contact-name").inputValue(), "");
+      assert.equal(await get("[name=projectType]:checked").count(), 0);
+    } else {
+      await get("#contact-message").fill(
+        "Long inquiry & details. ".repeat(190),
+      );
+      await submit.click();
+      await draftLink.waitFor();
+      assert(!(await draftLink.getAttribute("href")).includes("body="));
+      assert((await get(".email-draft textarea").inputValue()).length > 4500);
+      assert.equal(requests, 0);
+    }
     await open(page, "contact?plan=Growth&needs=editor,unrecognized,editor");
     assert(
       !(await get("#contact-message").inputValue()).includes("unrecognized"),
@@ -259,7 +290,8 @@ async function inquiry() {
       "Please keep this note.",
     );
     console.log(
-      "Passed service links, scope changes, keyboard tabs, prefill, failed delivery, retry and reset",
+      "Passed service links, scope changes, keyboard tabs, prefill, draft and",
+      configured ? "failed delivery, retry and reset" : "offline copy fallback",
     );
   } finally {
     await page.close();
@@ -403,12 +435,35 @@ async function fallbacks() {
   }
 }
 
+async function returnHome() {
+  for (const width of [1366, 390]) {
+    const page = await pageFor(width, "no-preference");
+    try {
+      await open(page, "contact");
+      await page.locator(".nav-logo").first().click();
+      await page.waitForURL(url + "/");
+      await page.locator("#hero-title").waitFor();
+      // Let the browser finish any unintended native smooth scroll.
+      await page.waitForTimeout(650);
+      assert.equal(
+        await page.evaluate(() => scrollY),
+        0,
+        "Logo should return to the hero",
+      );
+    } finally {
+      await page.close();
+    }
+  }
+  console.log("Passed desktop and mobile return to the hero");
+}
+
 try {
   for (const test of [
     examples,
     inquiry,
     motion,
     fallbacks,
+    returnHome,
     () => reviewRoutes(1366),
     () => reviewRoutes(390),
   ]) {

@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { contactDelivery } from "@/lib/contactDelivery";
 import {
   buildContactEmailHtml,
   buildContactEmailText,
@@ -23,9 +24,13 @@ function serverError(message: string) {
 }
 
 export async function POST(req: Request) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
+  if (
+    req.headers.get("sec-fetch-site") === "cross-site" ||
+    req.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !==
+      "application/json"
+  ) {
+    return badRequest("Use the project inquiry form to send your message.");
+  }
 
   let body: unknown;
   try {
@@ -56,13 +61,17 @@ export async function POST(req: Request) {
 
   const deliveryError =
     "We couldn’t send your message. Please try again later or contact us directly.";
-  if (!apiKey || !to || !from) return serverError(deliveryError);
+  const delivery = contactDelivery();
+  if (!delivery) {
+    return Response.json({ ok: false, error: deliveryError }, { status: 503 });
+  }
+  const { apiKey, to, from } = delivery;
 
   const payload: ContactPayload = { name, email, projectType, message };
 
   try {
     const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from,
       to,
       subject: `Project inquiry from ${name} (${projectType})`,
@@ -71,14 +80,14 @@ export async function POST(req: Request) {
       text: buildContactEmailText(payload),
     });
 
-    if (error) {
-      console.error("Resend error:", error);
+    if (error || !data?.id) {
+      console.error("Inquiry delivery failed", error?.name ?? "no_receipt");
       return serverError(deliveryError);
     }
 
     return Response.json({ ok: true });
-  } catch (err) {
-    console.error("Contact POST exception:", err);
+  } catch {
+    console.error("Inquiry delivery unavailable");
     return serverError(deliveryError);
   }
 }

@@ -70,4 +70,13 @@ See [README.md](README.md) for repeatable commands. Open `Compare.html` in the r
 
 The clean install reports peer version warnings from the import, JSX accessibility and React plugins nested under `eslint-config-next`. Their declared ranges end at ESLint 9. The project uses ESLint 10. The install, lint with zero warnings allowed, type checks, build and browser suite passed. These plugins run during development.
 
-No email was sent. Successful delivery and delivery failure used test responses. Production Resend, the optional Chatbase widget, physical iOS devices and live field metrics remain unverified. No push, deployment or DNS change was made.
+The design review above used simulated delivery and omitted the optional Chatbase widget. Physical iOS devices and live field metrics remain unverified.
+
+## Production release preflight
+
+Server delivery requires a project-specific Resend key, sender and recipient. The build switches to an explicit email draft if a setting is absent.
+
+- An isolated Node 24 install passed lint, type checks, the production build and the package audit. Chrome, WebKit and Firefox each passed the first-party suite with server delivery enabled and disabled. The browser suite intercepts valid submissions and blocks third-party scripts.
+- A separate local receiver exercised the built contact API and the Resend SDK for all four services. It checked recipient, reply address, HTML escaping, plain text, validation, provider rejection, missing receipt and missing configuration. Chrome exercised rejection, draft recovery, retry, successful receipt and reset through the same local transport on desktop and phone.
+- Zenix opened on the existing public site. The release build used its public embed and displayed the greeting and an editable composer at 320, 390, 1024 and 1440 pixels. Escape returned focus to the contact control. The quote survived opening and closing chat. Returning home by logo showed the hero after the route-scroll fix.
+- The public launch checker passed against the configured local build. It requires the redesigned public pages and server delivery mode to pass after deployment. Inbox receipt and an actual Zenix reply require separate live sends. No real inquiry or chat message was sent during preflight.
