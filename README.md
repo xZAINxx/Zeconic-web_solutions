@@ -4,11 +4,11 @@ Six public pages and a project inquiry endpoint for Zeconic Web Solutions. The [
 
 ## Local development
 
-Use Node.js 22 and npm. Run `npm ci` and `npm run dev`. Open [the local site](http://127.0.0.1:3001/). Stop the dev server before building because both use the same Next.js output directory.
+Use Node.js 22.19 or later in the 22.x line and npm. Run `npm ci` and `npm run dev`. Open [the local site](http://127.0.0.1:3001/). Stop the dev server before testing the production build on the same port.
 
 ```sh
 npm run lint
-npx tsc --noEmit
+npm run typecheck
 npm run build
 npm start -- -p 3001 -H 127.0.0.1
 ```
@@ -29,7 +29,7 @@ Use `npm run --silent test:vitals > /tmp/zeconic-vitals.csv` for a separate 24-v
 
 ## Where to work
 
-- Next.js App Router renders the six pages. Static content is server rendered. The contact route reads approved query parameters on the server. Each page uses `lib/metadata.ts` to provide a canonical URL and a social preview without query parameters.
+- Next.js 16 and React 19 render the six pages. The contact route reads approved query parameters on the server. The other five pages are prerendered. Each page uses `lib/metadata.ts` to provide a canonical URL and a social preview without query parameters. This module also sets the public origin for the sitemap and robots file.
 - Tailwind maps the semantic tokens in `app/globals.css`. Bricolage Grotesque and Geist are self-hosted. Lucide supplies the controls. Shared compositions, previews and service demos have separate style sheets. Pricing, About and Contact import their own styles.
 - `components/home/HeroNetwork.tsx` coordinates the moving wire ribbon, the pointer, the pause button and the four plates of the Three.js mark in `components/3d/brandModel.ts`. A responsive first frame remains visible during loading, reduced motion and WebGL failure.
 - `HomeScroll` enables Lenis on desktop wheels. Motion binds scroll position to the hero, project track, closing crop and build sequence. Native sticky layouts and the caption timeline live in `app/home-motion.css`. `ProcessScene` loads the second Three.js model on approach. The model uses the Atif Solutions page to show an illustrative build.

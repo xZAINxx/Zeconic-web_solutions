@@ -7,13 +7,13 @@ import type { Project } from "@/lib/projects";
 export function ProjectPreview({
   src,
   sizes,
-  priority = false,
+  preload = false,
   alt = "",
   mobile = false,
 }: {
   src: string;
   sizes?: string;
-  priority?: boolean;
+  preload?: boolean;
   alt?: string;
   mobile?: boolean;
 }) {
@@ -29,7 +29,7 @@ export function ProjectPreview({
           {status === "loading" && <span aria-hidden>Loading preview…</span>}
           <Image
             src={src}
-            priority={priority}
+            preload={preload}
             sizes={sizes}
             quality={86}
             unoptimized={!sizes}

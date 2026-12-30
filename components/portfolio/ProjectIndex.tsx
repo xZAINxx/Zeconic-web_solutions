@@ -67,7 +67,7 @@ export function ProjectIndex() {
                 Visit site <ArrowUpRight size={17} aria-hidden />
               </Button>
             </div>
-            <ProjectViewer project={p} priority={i === 0} />
+            <ProjectViewer project={p} preload={i === 0} />
             <div className="case-caption">
               <p>{p.description}</p>
               <p>{p.detail}</p>

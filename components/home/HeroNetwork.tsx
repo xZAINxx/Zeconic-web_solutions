@@ -7,7 +7,7 @@ import type { createBrandModel } from "@/components/3d/brandModel";
 import { createNetwork } from "./drawNetwork";
 
 interface Props {
-  model: RefObject<HTMLCanvasElement>;
+  model: RefObject<HTMLCanvasElement | null>;
   progress: MotionValue<number>;
   paused: boolean;
   onPause: (paused: boolean) => void;
@@ -16,7 +16,7 @@ interface Props {
 export function HeroNetwork({ model, progress, paused, onPause }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
-  const playback = useRef<(pause: boolean) => void>();
+  const playback = useRef<((pause: boolean) => void) | null>(null);
 
   useEffect(() => {
     const canvas = ref.current!;
@@ -102,6 +102,7 @@ export function HeroNetwork({ model, progress, paused, onPause }: Props) {
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible) setReady(true);
       sync();
     });
     observer.observe(hero);
@@ -119,7 +120,6 @@ export function HeroNetwork({ model, progress, paused, onPause }: Props) {
     hero.addEventListener("pointerleave", reset);
     reduced.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
-    setReady(true);
     return () => {
       disposed = true;
       observer.disconnect();

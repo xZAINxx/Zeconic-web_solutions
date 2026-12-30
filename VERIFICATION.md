@@ -1,6 +1,6 @@
 # Zeconic Web Solutions verification
 
-30 December 2026 · Local production build on macOS · Node 22.19.0
+30 December 2026 · Local production build on macOS · Next.js 16.5.3 · React 19.3.1 · Node 22.19.0
 
 ## Release checks
 
@@ -56,16 +56,18 @@ The desktop profile is 1366 × 870. Both phone profiles use 390 × 844. The cons
 
 | Observed range | Desktop | Emulated phone | Constrained phone |
 |---|---:|---:|---:|
-| Largest Contentful Paint (LCP) | 28–80 ms | 32–44 ms | 772–1,676 ms |
-| Interaction to Next Paint (INP) | 32–48 ms | 32–40 ms | 32–48 ms |
+| Largest Contentful Paint (LCP) | 28–52 ms | 32–48 ms | 756–1,692 ms |
+| Interaction to Next Paint (INP) | 32–48 ms | 32–112 ms | 32–48 ms |
 | Cumulative Layout Shift (CLS) | 0 | 0 | 0–0.011418 |
 
-The constrained homepage LCP samples were 1,676, 1,668 and 1,676 ms. Pricing had the highest observed CLS. The largest INP in any profile was 48 ms.
+The constrained homepage LCP samples were 1,684, 1,692 and 1,676 ms. Pricing had the highest observed CLS. The largest INP was 112 ms on the first unthrottled phone visit to the homepage.
 
 The [Web Vitals good thresholds](https://web.dev/articles/vitals) are 2.5 seconds for LCP, 200 ms for INP and 0.1 for CLS. These ranges describe individual lab visits. Field status requires real traffic and 75th-percentile measurements by device class. The local run cannot establish that status.
 
 ## Handoff
 
-See [README.md](README.md) for repeatable commands. The review folder includes desktop and phone walkthroughs, section captures, browser logs, individual lab measurements and simulated inquiry states. Both silent videos were decoded end to end. The 12-day build shown on the homepage illustrates a sample project. Actual delivery dates are agreed after scoping.
+See [README.md](README.md) for repeatable commands. Open `Compare.html` in the review folder to compare each original page with the rebuild at both widths. The folder also includes desktop and phone walkthroughs, section captures, browser logs, individual lab measurements and simulated inquiry states. Both silent videos were decoded end to end. The 12-day build shown on the homepage illustrates a sample project. Actual delivery dates are agreed after scoping.
+
+The clean install reports peer version warnings from the import, JSX accessibility and React plugins nested under `eslint-config-next`. Their declared ranges end at ESLint 9. The project uses ESLint 10. The install, lint with zero warnings allowed, type checks, build and browser suite passed. These plugins run during development.
 
 No email was sent. Successful delivery and delivery failure used test responses. Production Resend, the optional Chatbase widget, physical iOS devices and live field metrics remain unverified. No push, deployment or DNS change was made.

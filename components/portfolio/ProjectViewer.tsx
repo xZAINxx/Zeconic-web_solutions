@@ -55,10 +55,10 @@ function DeviceChoices({
 
 export function ProjectViewer({
   project,
-  priority = false,
+  preload = false,
 }: {
   project: Project;
-  priority?: boolean;
+  preload?: boolean;
 }) {
   const [phone, setPhone] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
@@ -84,7 +84,7 @@ export function ProjectViewer({
               : "(max-width: 959px) 82vw, (max-width: 1396px) 57vw, 790px"
           }
           mobile={phone}
-          priority={priority}
+          preload={preload}
           alt={alt}
         />
       </div>

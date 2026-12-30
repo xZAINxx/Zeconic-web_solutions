@@ -157,13 +157,13 @@ function SocialDemo() {
 
 export function ServiceDemo({
   type,
-  priority = false,
+  preload = false,
 }: {
   type: Service["projectType"];
-  priority?: boolean;
+  preload?: boolean;
 }) {
   if (type === "website")
-    return <ProjectViewer project={studioProject} priority={priority} />;
+    return <ProjectViewer project={studioProject} preload={preload} />;
   if (type === "ai-chatbot") return <ChatDemo />;
   return <SocialDemo />;
 }

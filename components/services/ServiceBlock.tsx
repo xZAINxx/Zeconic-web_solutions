@@ -64,7 +64,7 @@ export default function ServiceBlock({ service }: { service: Service }) {
         <div className="chapter-visual">
           <ServiceDemo
             type={service.projectType}
-            priority={service.projectType === "website"}
+            preload={service.projectType === "website"}
           />
         </div>
       </div>

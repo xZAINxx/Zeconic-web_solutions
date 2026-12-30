@@ -50,7 +50,7 @@ export function Hero() {
               src="/zeconic-mark.webp"
               alt=""
               fill
-              priority
+              preload
               quality={85}
               sizes="(max-width: 442px) 95vw, (max-width: 767px) 420px, (max-width: 1396px) 46vw, 645px"
             />

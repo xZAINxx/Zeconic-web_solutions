@@ -4,7 +4,7 @@ import Lenis from "lenis";
 import { createContext, useContext, useEffect, useRef } from "react";
 
 // Keep touch gestures, keyboard scrolling and history restoration native.
-const Scroller = createContext<React.RefObject<Lenis> | null>(null);
+const Scroller = createContext<React.RefObject<Lenis | null> | null>(null);
 
 export function HomeScroll({ children }: { children: React.ReactNode }) {
   const engine = useRef<Lenis | null>(null);

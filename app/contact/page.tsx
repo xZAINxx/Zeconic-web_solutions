@@ -12,8 +12,12 @@ export const metadata = pageMetadata(
 
 type Query = Record<string, string | string[] | undefined>;
 
-export default function ContactPage({ searchParams }: { searchParams: Query }) {
-  const { service, plan, request } = searchParams;
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<Query>;
+}) {
+  const { service, plan, request, needs } = await searchParams;
   const selection =
     typeof plan === "string" && ["Starter", "Growth", "Pro"].includes(plan)
       ? plan
@@ -24,7 +28,7 @@ export default function ContactPage({ searchParams }: { searchParams: Query }) {
       ? service
       : "";
   const { selected } = getScope(
-    typeof searchParams.needs === "string" ? searchParams.needs.split(",") : [],
+    typeof needs === "string" ? needs.split(",") : [],
   );
   const extras = selected.length
     ? "I need " +

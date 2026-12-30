@@ -22,8 +22,6 @@ export function Navbar() {
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
 
-  useEffect(() => setOpen(false), [pathname]);
-
   useEffect(() => {
     if (!open) return;
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -40,11 +38,13 @@ export function Navbar() {
     document.addEventListener("focusin", outside);
     document.addEventListener("keydown", escape);
     desktop.addEventListener("change", close);
+    window.addEventListener("popstate", close);
     return () => {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
       document.removeEventListener("keydown", escape);
       desktop.removeEventListener("change", close);
+      window.removeEventListener("popstate", close);
     };
   }, [open]);
 
@@ -61,7 +61,7 @@ export function Navbar() {
             alt="Zeconic Web Solutions"
             width={980}
             height={205}
-            priority
+            preload
             sizes="200px"
             className="nav-logo"
           />
